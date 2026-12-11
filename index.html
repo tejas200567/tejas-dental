@@ -232,7 +232,7 @@ h1,h2,h3.sf,.num,.nm{font-family:"Cormorant Garamond",ui-serif,Georgia,"Iowan Ol
 h2{font-size:1.75rem;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;margin:6px 0 18px}
 h3{font-size:1.02rem;line-height:1.4;margin:22px 0 4px}
 .kick{font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe-d);margin:0}
-.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}.gal figure{margin:0;overflow:hidden;background:var(--sand)}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover}.gal .w,.gal .w2{grid-column:1/-1}.gal .w img,.gal .w2 img{aspect-ratio:16/9}@media(min-width:760px){.gal{grid-template-columns:repeat(3,1fr)}.gal .w2{grid-column:auto}.gal .w2 img{aspect-ratio:4/3}.gal .w img{aspect-ratio:21/9}}
+.cgal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.cgal figure{margin:0;overflow:hidden;background:var(--sand)}.cgal img{width:100%;aspect-ratio:4/5;object-fit:cover}.cgal .w{grid-column:1/-1}.cgal .w img{aspect-ratio:5/4}@media(min-width:760px){.cgal{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}.cgal .w{grid-column:auto}.cgal img,.cgal .w img{aspect-ratio:auto;height:420px}}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}.narrow{max-width:780px}
 .muted{color:var(--muted);font-size:.93rem}
 /* top bar + menu */
@@ -476,11 +476,10 @@ footer{background:#07151f;color:#aebdc9;font-size:.86rem;padding:22px 0}footer a
 
 <section class="sec alt" id="clinic"><div class="wrap">
   <p class="kick">Inside the clinic</p><h2>Our clinic in Jogeshwari East</h2>
-  <div class="gal">
-    <figure class="w"><img src="images/clinic-operatory-2.jpg" alt="Treatment room with two dental chairs at Dr Tejas Pradhan's Dental Clinic" loading="lazy" decoding="async"></figure>
-    <figure><img src="images/clinic-operatory-1.jpg" alt="Dental chair with intraoral camera screen and doctor's desk" loading="lazy" decoding="async"></figure>
-    <figure><img src="images/clinic-reception.jpg" alt="Clinic entrance and waiting area" loading="lazy" decoding="async"></figure>
-    <figure class="w2"><img src="images/clinic-waiting-2.jpg" alt="Patient waiting area with seating" loading="lazy" decoding="async"></figure>
+  <div class="cgal">
+    <figure class="w"><img src="images/clinic-room.jpg" alt="Treatment room with two dental chairs at Dr Tejas Pradhan's Dental Clinic" loading="lazy" decoding="async"></figure>
+    <figure><img src="images/clinic-entrance.jpg" alt="Clinic entrance and waiting area" loading="lazy" decoding="async"></figure>
+    <figure><img src="images/clinic-seating.jpg" alt="Patient waiting area seating" loading="lazy" decoding="async"></figure>
   </div>
 </div></section>
 
