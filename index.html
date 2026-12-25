@@ -278,8 +278,8 @@ h3{font-size:1.06rem;line-height:1.4;margin:22px 0 6px;font-weight:600}
 .btn:hover{background:var(--navy-2);border-color:var(--navy-2)}.btn:active{transform:translateY(1px)}
 .btn.o{background:transparent;color:var(--ink);border-color:var(--line-2)}.btn.o:hover{border-color:var(--ink);background:transparent}
 .btn.wa{background:var(--navy);border-color:var(--navy);color:var(--on-dark)}
-.on-dark .btn{background:var(--on-dark);color:var(--navy);border-color:var(--on-dark)}.on-dark .btn:hover{background:var(--white)}
-.on-dark .btn.o{background:transparent;color:var(--on-dark);border-color:var(--dark-line)}.on-dark .btn.o:hover{border-color:var(--on-dark)}
+.on-dark a.btn{background:var(--on-dark);color:var(--navy);border-color:var(--on-dark)}.on-dark a.btn:hover{background:var(--white)}
+.on-dark a.btn.o{background:transparent;color:var(--on-dark);border-color:var(--dark-line)}.on-dark a.btn.o:hover{border-color:var(--on-dark)}
 /* home hero */
 .hh{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px;padding-bottom:40px}
 .hh-img{margin:0;border-radius:var(--r3);overflow:hidden;background:var(--paper-2);aspect-ratio:4/3}
@@ -527,8 +527,9 @@ var wd=[22,21,15,14,15,12,12,15,14,15,21,22],n=wd.length,teeth=[],span=0,i;
 for(i=0;i<n;i++)span+=wd[i];
 var acc=0;
 for(i=0;i<n;i++){var mid=acc+wd[i]/2;acc+=wd[i];var u=mid/span*2-1,a=u*1.32;
- teeth.push({x:150*Math.sin(a),z:118*Math.cos(a)-40,a:a,w:wd[i]*0.92,d:wd[i]>20?20:15,h:20,lift:0,v:0,goal:0});}
-function P(x,y,z){return[W/2+x, H*0.56 - y*ct + z*st*0.55];}
+ teeth.push({x:118*Math.sin(a),z:150*Math.cos(a)-60,a:a,w:wd[i]*1.05,d:wd[i]>20?22:17,h:26,lift:0,v:0,goal:0});}
+var FX=0,FY=0,FS=1;function P0(x,y,z){return[x, -y*ct + z*st];}
+function P(x,y,z){var p=P0(x,y,z);return[FX+p[0]*FS,FY+p[1]*FS];}
 function hull(p){p=p.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
  function cr(o,a,b){return(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])}
  var lo=[],up=[],k;for(k=0;k<p.length;k++){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p[k])<=0)lo.pop();lo.push(p[k])}
@@ -541,6 +542,8 @@ function rounded(pts,rad){var d='',m=pts.length;for(var k=0;k<m;k++){var a=pts[(
  var p1=[b[0]+v1[0]/l1*r,b[1]+v1[1]/l1*r],p2=[b[0]+v2[0]/l2*r,b[1]+v2[1]/l2*r];
  d+=(k?'L':'M')+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'Q'+b[0].toFixed(1)+' '+b[1].toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);}
  return d+'Z';}
+(function(){var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;teeth.forEach(function(t){[[0,-14],[t.h+18,14]].forEach(function(q){[-1,1].forEach(function(sx){var p=P0(t.x+sx*t.w,q[0],t.z+q[1]);x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});});});
+ FS=Math.min((W-40)/(x1-x0),(H-40)/(y1-y0));FX=W/2-(x0+x1)/2*FS;FY=H/2-(y0+y1)/2*FS;})();
 var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('aria-hidden','true');
 var pl=document.createElementNS(NS,'path');pl.setAttribute('class','pl');svg.appendChild(pl);
 var gs=[];
@@ -548,8 +551,8 @@ var order=teeth.map(function(t,k){return k}).sort(function(a,b){return teeth[a].
 order.forEach(function(k){var g=document.createElementNS(NS,'g'),s=document.createElementNS(NS,'path'),c=document.createElementNS(NS,'path');
  s.setAttribute('class','s');c.setAttribute('class','c');g.appendChild(s);g.appendChild(c);svg.appendChild(g);gs[k]={g:g,s:s,c:c};});
 box.appendChild(svg);
-function plinth(){var d='',k,a;for(var ring=0;ring<2;ring++){var R=ring?172:128,Z=ring?140:96;
- for(k=0;k<=40;k++){a=-1.5+3*k/40;var p=P(R*Math.sin(a),-6,Z*Math.cos(a)-40);d+=(k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}}
+function plinth(){var d='',k,a;for(var ring=0;ring<2;ring++){var R=ring?142:96,Z=ring?182:120;
+ for(k=0;k<=40;k++){a=-1.5+3*k/40;var p=P(R*Math.sin(a),-4,Z*Math.cos(a)-60);d+=(k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}}
  pl.setAttribute('d',d);}
 plinth();
 var REST=8,pick=-1;
@@ -560,7 +563,7 @@ function draw(){for(var k=0;k<n;k++){var t=teeth[k],top=t.h+t.lift,b=corners(t,0
  gs[k].g.setAttribute('class',k===(pick<0?REST:pick)?'hi':'');}}
 function target(k){for(var j=0;j<n;j++){var dd=k<0?99:Math.abs(j-k);teeth[j].goal=k<0?0:16*Math.exp(-dd*dd/2.2);}}
 function nearest(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*W,y=(ev.clientY-r.top)/r.height*H,best=-1,bd=1e9;
- for(var k=0;k<n;k++){var t=teeth[k],p=P(t.x,t.h,t.z),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=k}}return bd<70?best:-1;}
+ for(var k=0;k<n;k++){var t=teeth[k],p=P(t.x,t.h,t.z),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=k}}return bd<60*FS?best:-1;}
 var raf=0;
 function step(){var moving=false;for(var k=0;k<n;k++){var t=teeth[k];t.v=(t.v+(t.goal-t.lift)*0.12)*0.72;t.lift+=t.v;if(Math.abs(t.v)>0.01||Math.abs(t.goal-t.lift)>0.05)moving=true;else{t.lift=t.goal;t.v=0}}
  draw();raf=moving?requestAnimationFrame(step):0;}
