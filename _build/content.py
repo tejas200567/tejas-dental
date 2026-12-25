@@ -33,7 +33,7 @@ PAGES = [
   ("How long does aligner treatment take?", "Most cases take about 6 to 18 months, depending on how much the teeth need to move."),
   ("How many hours a day do I wear aligners?", "About 20 to 22 hours a day. You remove them only to eat, drink anything other than water, and brush."),
   ("Do clear aligners hurt?", "You may feel pressure or tightness for a day or two with each new set. This means the teeth are moving and it settles quickly."),
-  ("Are aligners visible?", "They are nearly invisible when worn, which is why many adults prefer them to braces."),
+  ("Are aligners visible?", "They are made of clear plastic, so they show much less than metal braces, which is why many adults prefer them."),
   ("Clear aligners or braces: which is better?", "Aligners are removable and less visible but need discipline to wear all day. Braces stay fixed and suit more complex movements. The dentist will explain which fits your case."),
   ("How much do clear aligners cost in Jogeshwari East?", "Cost depends on how complex your case is and how many aligner sets you need. You get an estimate after the scan and treatment plan."),
   ("Do I need a retainer after aligners?", "Yes. Retainers stop teeth from drifting back. Wearing them as advised protects your result."),

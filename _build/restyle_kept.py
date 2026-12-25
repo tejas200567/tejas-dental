@@ -37,5 +37,9 @@ for name in [n for n in (OUT / ".keep").read_text().split() if n != "index.html"
     s = re.sub(r'<p class="kick" style="color:#d9c8b8">[^<]*</p>\s*', "", s)
     s = s.replace('<p class="kick">More</p>', "")
     s = s.replace(">Book an appointment</a>", ">Book on WhatsApp</a>")
+    # no "invisible" claims (clinic marketing rule)
+    for a, b in [("Nearly invisible, removable trays", "Clear, removable trays"), ("Clear removable trays, almost invisible.", "Clear removable trays."),
+                 ("<td>Almost invisible</td>", "<td>Clear plastic, shows less</td>")]:
+        s = s.replace(a, b)
     f.write_text(s, encoding="utf-8")
     print("restyled", name)

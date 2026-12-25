@@ -991,7 +991,7 @@ BRACE_TYPES = [
      ("3zC43XlEplw", "What are clear aligners?", "Healthy Habit Dental Care")),
 ]
 BRACE_ROWS = [
-    ("How visible", ["Most visible", "Less visible", "Visible (metal) or less (ceramic)", "Hidden behind teeth", "Almost invisible"]),
+    ("How visible", ["Most visible", "Less visible", "Visible (metal) or less (ceramic)", "Hidden behind teeth", "Clear plastic, shows less"]),
     ("Comfort", ["Cheek irritation at first, wax helps", "Similar to metal, brackets slightly larger", "Often a little gentler on adjustment", "Tongue irritation and speech change at first", "Pressure after each new tray"]),
     ("Cleaning", ["Brush and floss around brackets", "Same, and avoid staining foods", "Easier, no elastic ties to trap plaque", "Hardest to clean", "Easiest: trays come out"]),
     ("Food rules", ["Avoid sticky and hard foods", "Avoid sticky, hard and staining foods", "Avoid sticky and hard foods", "Avoid sticky and hard foods", "None while trays are out; brush before refitting"]),
@@ -1702,7 +1702,7 @@ var BR={metal:{n:'Metal',t:'Most visible. Strong and reliable for every case. Lo
  ceramic:{n:'Ceramic',t:'Tooth-coloured brackets, much less noticeable. Costs more; ties can stain.'},
  self:{n:'Self-ligating',t:'Built-in clip instead of elastic ties. Easier cleaning, shorter visits. Costs more.'},
  lingual:{n:'Lingual',t:'Fixed behind the teeth, so nothing shows from the front. Harder to clean, highest cost.'},
- aligner:{n:'Aligners',t:'Clear removable trays, almost invisible. Wear 20–22 hours a day. Best for mild to moderate cases.'}};
+ aligner:{n:'Aligners',t:'Clear removable trays. Wear 20–22 hours a day. Best for mild to moderate cases.'}};
 function toothColour(g,t){var x=Math.round((t.x0+t.x1)/2),y=Math.round(t.y0+(t.y1-t.y0)*0.55);var p=g.getImageData(clamp(x-2,0,S.W-5),clamp(y-2,0,S.H-5),5,5).data,r=0,gg=0,b=0,n=0;for(var i=0;i<p.length;i+=4){r+=p[i];gg+=p[i+1];b+=p[i+2];n++}return[r/n,gg/n,b/n]}
 function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()}
 function braces(c,g,D,kind){var T=D.T,mm=D.mm,ids=ORDER.filter(function(id){return T[id]});if(ids.length<3)return;
