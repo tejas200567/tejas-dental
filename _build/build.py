@@ -209,7 +209,7 @@ h3{font-size:1.06rem;line-height:1.4;margin:22px 0 6px;font-weight:600}
 /* smile-check band + hairline arch */
 .sc{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
 .sc p{color:var(--on-dark-2);max-width:44ch;margin:0}
-.arch-fig{width:100%;max-width:460px;margin:0 auto;aspect-ratio:5/4;color:var(--on-dark-2)}
+.arch-fig{width:100%;max-width:500px;margin:0 auto;aspect-ratio:8/5;color:var(--on-dark-2)}
 .arch-fig svg{width:100%;height:100%;display:block;overflow:visible}
 .arch-fig .s{fill:var(--navy);stroke:currentColor;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .arch-fig .c{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke}
@@ -335,7 +335,7 @@ SCRIPT = ("<script>document.querySelectorAll('.menu a').forEach(function(a){a.ad
 
 ARCH_JS = r"""(function(){
 var box=document.getElementById('arch');if(!box)return;
-var NS='http://www.w3.org/2000/svg',W=400,H=320,T=0.62,ct=Math.cos(T),st=Math.sin(T);
+var NS='http://www.w3.org/2000/svg',W=400,H=250,T=0.62,ct=Math.cos(T),st=Math.sin(T);
 var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // lower arch, right molar to left molar: widths (mm-like units) of 12 crowns, no roots drawn
 var wd=[22,21,15,14,15,12,12,15,14,15,21,22],n=wd.length,teeth=[],span=0,i;
