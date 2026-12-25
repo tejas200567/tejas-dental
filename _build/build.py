@@ -123,156 +123,294 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
            + TOOTH + "'/%3E%3C/svg%3E")
 
 # ---------------------------------------------------------------- shared CSS
-CSS = """
-.iog{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}@media(min-width:760px){.iog{grid-template-columns:repeat(3,1fr)}}
-.ioc{display:block;border-radius:14px;overflow:hidden;background:#0d1b2a;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.ioc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.ioc span{display:block;padding:8px 10px;font-size:.85rem;line-height:1.3}
-.ioc b{color:#d9c8b8;margin-right:4px}
-:root{--ink:#1d1a17;--navy:#0b2236;--navy2:#143550;--sand:#e8e0d6;--cream:#faf7f2;--taupe:#b79f8c;--taupe-d:#8a705a;--muted:#6b645c;--line:#e3dbd0;--wa:#1faa59}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:var(--cream);padding-bottom:62px}
-a{color:var(--navy2)}img{max-width:100%;display:block}
-h1,h2,h3.sf,.num,.nm{font-family:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;font-weight:400}
-h2{font-size:1.55rem;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;margin:6px 0 18px}
-h3{font-size:1.02rem;line-height:1.4;margin:22px 0 4px}
-.kick{font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe-d);margin:0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}.narrow{max-width:780px}
-.muted{color:var(--muted);font-size:.93rem}
-/* top bar + menu */
-.top{position:sticky;top:0;z-index:70;background:#fff;border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:ui-serif,Georgia,serif;font-size:1.02rem;line-height:1.15;letter-spacing:.02em}
-.brand .mk{flex:none;width:38px;height:38px;background:var(--navy);color:#fff;display:grid;place-items:center}
-.burger{cursor:pointer;width:44px;height:44px;display:grid;place-content:center;gap:6px}.burger i{display:block;width:26px;height:2px;background:var(--ink)}
+CSS = r"""
+/* hallmark · redesign 2026-12 · genre: editorial · theme: custom (paper, navy ink, one cobalt signal; Newsreader + Instrument Sans) · signature: the real treatment room beside the booking actions; hairline arch in the smile-check band */
+/* critique: page leads with the clinic's own room and hours, not stock; no eyebrows, no counting strip, no invented figures; tool pages keep their own controls */
+:root{
+ --paper:#f6f3ee;--paper-2:#ede7dd;--surface:#ffffff;--ink:#16212c;--ink-2:#3b4855;--muted:#5d6670;--line:#e0d8cc;--line-2:#cfc5b6;
+ --navy:#0b2236;--navy-2:#16395a;--accent:#2a4fa0;--accent-2:#dde5f5;--wa:#16884a;--on-dark:#f6f3ee;--on-dark-2:#b9c5d1;--dark-line:rgba(246,243,238,.16);
+ --warn-bg:#fff6e4;--warn-line:#e7d19c;--bad-bg:#fdeeee;--bad-line:#e2a0a0;--err:#b3261e;--ok:#1f7a4d;--black:#000;--white:#fff;--shade:rgba(11,34,54,.82);
+ --f-display:"Newsreader",ui-serif,Georgia,serif;--f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --r1:8px;--r2:14px;--r3:22px;--max:1120px;--measure:66ch;--gut:clamp(18px,4vw,40px);
+ --navy2:var(--navy-2);--sand:var(--paper-2);--cream:var(--paper);--taupe:var(--accent);--taupe-d:var(--accent)
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);padding-bottom:64px}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3.sf,.num,.nm{font-family:var(--f-display);font-weight:500;color:var(--ink);overflow-wrap:break-word;min-width:0}
+h1{font-size:clamp(2.3rem,6.4vw,4.1rem);line-height:1.04;letter-spacing:-.012em;margin:0 0 18px}
+h2{font-family:var(--f-display);font-weight:500;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.12;letter-spacing:-.006em;margin:0 0 18px;overflow-wrap:break-word;min-width:0}
+h3{font-size:1.06rem;line-height:1.4;margin:22px 0 6px;font-weight:600}
+.kick{font-size:.88rem;color:var(--muted);margin:0 0 4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}.narrow{max-width:calc(var(--measure) + 2*var(--gut))}
+.muted{color:var(--muted);font-size:.94rem}
+.lede{font-size:clamp(1.08rem,1.6vw,1.22rem);color:var(--ink-2);max-width:36ch;margin:0}
+/* header */
+.top{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line);height:68px;display:flex;align-items:center;gap:20px;padding:0 var(--gut)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:1.12rem;line-height:1.1;margin-right:auto;min-width:0}
+.brand .mk{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--on-dark);display:grid;place-items:center}
+.brand small{display:block;font-family:var(--f-body);font-size:.78rem;color:var(--muted)}
+.nav{display:none;gap:26px}.nav a{color:var(--ink);text-decoration:none;font-size:.95rem}.nav a:hover{color:var(--accent)}
+.top .btn{display:none;padding:10px 18px}
+.burger{cursor:pointer;width:44px;height:44px;display:grid;place-content:center;gap:6px;border-radius:50%}.burger i{display:block;width:22px;height:1.5px;background:var(--ink)}
 .mnc{position:absolute;opacity:0;pointer-events:none}
-.menu{display:none;position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;padding-bottom:40px}
+.mnc:focus-visible+.burger{outline:2px solid var(--accent);outline-offset:2px}
+.menu{display:none;position:fixed;inset:0;z-index:60;background:var(--paper);overflow:auto;padding:0 0 40px}
 .mnc:checked~.menu{display:block}
-.menu .cl{background:var(--sand);height:76px;display:grid;place-items:center;cursor:pointer;font-size:1.6rem;line-height:1}
-.menu ul{list-style:none;margin:26px 22px;padding:0}
-.menu li a{display:flex;align-items:center;gap:20px;padding:10px 14px;text-decoration:none;color:var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:1rem}
-.menu li a .bx{flex:none;width:76px;height:46px;border:1px solid var(--line);display:grid;place-items:center;background:#fff;color:#444}
-.menu li a.on{background:var(--navy);color:#fff}.menu li a.on .bx{background:var(--sand);color:var(--navy)}
-.menu .mc{margin:0 22px;padding:16px;background:#f6f1ea;border:1px solid var(--line);text-align:center;font-size:.95rem}
-/* hero */
-.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;display:flex;align-items:flex-end;min-height:min(80vh,620px)}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,54,.35) 0%,rgba(11,34,54,.78) 100%);z-index:1}
-.hero.plain:before{background:radial-gradient(circle at 85% 15%,rgba(183,159,140,.28),transparent 55%),linear-gradient(135deg,#0b2236,#143550)}
-.hero .wm{position:absolute;right:-40px;top:20px;width:340px;height:340px;opacity:.07;color:#fff;z-index:1}
-.hero .wrap{position:relative;z-index:2;padding-top:60px;padding-bottom:44px;width:100%}
-.hero h1{font-size:2.15rem;line-height:1.15;margin:10px 0 14px;letter-spacing:.005em}
-.hero p{margin:0 0 8px;max-width:620px;opacity:.95}
-.hero.sm{min-height:0}.hero.sm .wrap{padding-top:34px;padding-bottom:32px}.hero.sm h1{font-size:1.9rem}
-.crumb{font-size:.86rem;opacity:.85;margin-bottom:6px}.crumb a{color:#fff}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-block;text-decoration:none;padding:13px 24px;font-weight:600;letter-spacing:.04em;font-size:.92rem;background:var(--taupe);color:#1d1a17;border:1px solid var(--taupe)}
-.btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-/* stats */
-.stats{background:var(--navy);color:#fff}.stats .wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;padding-top:34px;padding-bottom:34px}
-.stats .num{font-size:2.3rem;line-height:1;color:#fff}.stats span{display:block;margin-top:8px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8;line-height:1.4}
+.menu .cl{display:grid;place-items:center;height:68px;cursor:pointer;font-size:1.8rem;line-height:1;border-bottom:1px solid var(--line)}
+.menu ul{list-style:none;margin:10px var(--gut);padding:0}
+.menu li a{display:flex;align-items:center;gap:16px;padding:14px 4px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:1.45rem;border-bottom:1px solid var(--line)}
+.menu li a .bx{flex:none;width:28px;color:var(--muted);display:grid;place-items:center}
+.menu .mc{margin:22px var(--gut);font-size:.98rem;color:var(--ink-2)}
+/* buttons */
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:14px 24px;font-weight:600;font-size:.98rem;line-height:1.2;border-radius:999px;background:var(--navy);color:var(--on-dark);border:1px solid var(--navy);transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.btn:hover{background:var(--navy-2);border-color:var(--navy-2)}.btn:active{transform:translateY(1px)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line-2)}.btn.o:hover{border-color:var(--ink);background:transparent}
+.btn.wa{background:var(--navy);border-color:var(--navy);color:var(--on-dark)}
+.on-dark .btn{background:var(--on-dark);color:var(--navy);border-color:var(--on-dark)}.on-dark .btn:hover{background:var(--white)}
+.on-dark .btn.o{background:transparent;color:var(--on-dark);border-color:var(--dark-line)}.on-dark .btn.o:hover{border-color:var(--on-dark)}
+/* home hero */
+.hh{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px;padding-bottom:40px}
+.hh-img{margin:0;border-radius:var(--r3);overflow:hidden;background:var(--paper-2);aspect-ratio:4/3}
+.hh-img img{width:100%;height:100%;object-fit:cover}
+.rate{margin:18px 0 0;font-size:.95rem;color:var(--ink-2)}.rate a{color:var(--ink-2)}
+.stars{color:var(--accent);letter-spacing:.1em;margin-right:6px}
+/* visit strip */
+.vs3{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vs3 div{padding:18px 0;border-bottom:1px solid var(--line)}.vs3 div:last-child{border:0}
+.vs3 b{display:block;font-weight:600;font-size:.9rem;color:var(--muted);margin-bottom:2px}
+.vs3 p{margin:0;font-size:1rem;line-height:1.5}
+/* sub-page head (was the navy band) */
+.hero{position:relative;background:var(--paper);color:var(--ink);overflow:hidden}
+.hero .bg,.hero .wm{display:none}
+.hero .wrap{position:relative;padding-top:34px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0 12px}
+.hero p{margin:0;color:var(--ink-2);max-width:60ch}
+.crumb{font-size:.9rem;color:var(--muted)}.crumb a{color:var(--muted)}
 /* sections */
-.sec{padding:52px 0}.sec.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.about{display:grid;gap:26px}.about .dr{aspect-ratio:4/5;background:var(--sand);max-width:340px;overflow:hidden}.about .dr img{width:100%;height:100%;object-fit:cover}
+.sec{padding:56px 0}.sec.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec.dark,.contact{background:var(--navy);color:var(--on-dark)}.sec.dark h2,.contact h2,.sec.dark h3{color:var(--on-dark)}.sec.dark a,.contact a{color:var(--on-dark)}.sec.dark .muted,.contact .muted{color:var(--on-dark-2)}
+.shead{display:grid;gap:8px;margin-bottom:26px}.shead p{margin:0;color:var(--muted);max-width:52ch}
+/* treatment index */
+.tx{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+.tx a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tx img{width:76px;height:57px;object-fit:cover;border-radius:var(--r1);background:var(--paper-2)}
+.tx .nm{display:block;font-size:1.22rem;line-height:1.2}.tx small{display:block;color:var(--muted);font-size:.92rem;line-height:1.4;margin-top:3px}
+.tx a:hover .nm{color:var(--accent)}
 .tl{border-top:1px solid var(--line)}
-.tl a{display:grid;grid-template-columns:44px 1fr 22px;gap:16px;align-items:center;padding:18px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.tl .ic{color:var(--taupe-d)}.tl .nm{font-size:1.22rem;color:var(--navy);line-height:1.25}.tl small{display:block;color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:2px}
-.tl .ar{color:var(--taupe-d);font-size:1.3rem}.tl a:hover .nm{text-decoration:underline}
-.ap{display:grid;gap:26px}.ap .num{font-size:2.6rem;color:var(--taupe);line-height:1}.ap h3{margin:6px 0 6px;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sand)}
-.gal figcaption{font-size:.82rem;color:var(--muted);padding-top:6px;line-height:1.35}
+.tl a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tl .ic{color:var(--accent)}.tl .nm{font-size:1.16rem;line-height:1.25}.tl small{display:block;color:var(--muted);font-size:.92rem;line-height:1.45;margin-top:2px}
+.tl .ar{display:none}.tl a:hover .nm{color:var(--accent)}
+/* smile-check band + hairline arch */
+.sc{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.sc p{color:var(--on-dark-2);max-width:44ch;margin:0}
+.arch-fig{width:100%;max-width:460px;margin:0 auto;aspect-ratio:5/4;color:var(--on-dark-2)}
+.arch-fig svg{width:100%;height:100%;display:block;overflow:visible}
+.arch-fig .s{fill:var(--navy);stroke:currentColor;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.arch-fig .c{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke}
+.arch-fig .hi .s{stroke:var(--on-dark);stroke-width:1.6}
+.arch-fig .pl{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:1;vector-effect:non-scaling-stroke}
+.small-note{font-size:.86rem;color:var(--on-dark-2);margin-top:14px}
+/* reviews */
+.rv{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.rv figure{margin:0;padding:22px 0;border-bottom:1px solid var(--line)}
+.rv blockquote{margin:0;font-family:var(--f-display);font-size:1.28rem;line-height:1.4}
+.rv figcaption{margin-top:10px;font-size:.92rem;color:var(--muted)}
+/* clinic + about */
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r2);background:var(--paper-2)}
+.gal figure.w{grid-column:1/-1}.gal figure.w img{aspect-ratio:16/10}
+.gal figcaption{font-size:.86rem;color:var(--muted);padding-top:6px;line-height:1.35}
+.steps{list-style:none;padding:0;margin:22px 0 0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.steps li:before{content:counter(s);font-family:var(--f-display);font-size:1.3rem;color:var(--accent);line-height:1.3}
+.steps b{display:block}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px;margin:22px 0 0;padding:0;list-style:none}
+.facts li{border-top:1px solid var(--line);padding-top:10px;font-size:.95rem;color:var(--ink-2)}
+.facts b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.3rem;color:var(--ink)}
+/* visit */
+.hrs{border-collapse:collapse;width:100%;margin:6px 0 14px}.hrs td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}.hrs td:first-child{color:var(--muted);width:44%}
+.map{border-radius:var(--r2);overflow:hidden;border:1px solid var(--line)}
+/* faq */
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;position:relative;font-weight:600;font-size:1.04rem}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"+";position:absolute;right:4px;top:14px;font-size:1.4rem;font-weight:400;color:var(--muted)}
+.qa details[open] summary:after{content:"\2212"}
+.qa details p{margin:0 0 18px;color:var(--ink-2);max-width:var(--measure)}
+/* shared content parts */
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.cards{display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}.card .ph svg,.card .ph img{width:100%;height:auto;display:block}.card .cb{padding:16px 18px}.card .cb ul{margin:8px 0}
+.iog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.ioc{display:block;border-radius:var(--r2);overflow:hidden;background:var(--navy);color:var(--on-dark);text-decoration:none}
+.ioc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ioc span{display:block;padding:8px 10px;font-size:.85rem;line-height:1.3}.ioc b{color:var(--accent-2);margin-right:4px}
 table{border-collapse:collapse;width:100%}td{padding:10px 2px;border-bottom:1px solid var(--line);vertical-align:top}
-.two{display:grid;gap:26px}
-.cards{display:grid;gap:18px}@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:#fff;border:1px solid var(--line)}.card .ph svg,.card .ph img{width:100%;height:auto;display:block}.card .cb{padding:16px 18px}.card .cb ul{margin:8px 0}
-.dv summary{cursor:pointer;color:var(--navy2);font-weight:600;padding:6px 0}.dv .vid{margin-top:8px}
+.dv summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}.dv .vid{margin-top:8px}
 .cmpw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 8px}.cmp{border-collapse:collapse;min-width:820px;width:100%;font-size:.9rem;line-height:1.45}
-.cmp th,.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;background:#fff}.cmp th{background:var(--navy);color:#fff;font-weight:400}.cmp td:first-child{font-weight:600;background:var(--cream);position:sticky;left:0}
-.note{background:#fff7e6;border:1px solid #ecd9a8;padding:12px 14px;margin:16px 0;font-size:.95rem}
-.scf label{display:block;margin:14px 0;font-weight:600}.scf input[type=text],.scf input:not([type]),.scf input[name=phone]{display:block;width:100%;font:inherit;padding:12px;border:1px solid var(--line);background:#fff;margin-top:6px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;background:var(--surface)}.cmp th{background:var(--navy);color:var(--on-dark);font-weight:500}.cmp td:first-child{font-weight:600;background:var(--paper);position:sticky;left:0}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r1);padding:12px 14px;margin:16px 0;font-size:.95rem}
+.scf label{display:block;margin:14px 0;font-weight:600}.scf input[type=text],.scf input:not([type]),.scf input[name=phone]{display:block;width:100%;font:inherit;padding:12px;border:1px solid var(--line-2);border-radius:var(--r1);background:var(--surface);margin-top:6px}
 .scf input[type=file]{display:block;margin-top:6px;font:inherit;width:100%}.scf .ck{font-weight:400;font-size:.92rem}.scf .ck input{margin-right:8px}.scf button{border:0;cursor:pointer;font:inherit;margin-top:8px}
-.prev{display:flex;gap:8px;flex-wrap:wrap}.prev img{width:30%;max-width:140px;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
-.res{margin-top:28px;border-top:2px solid var(--navy);padding-top:8px}.warn{background:#fdecec;border:1px solid #e59a9a;padding:12px 14px;margin:12px 0}.err{color:#b3261e}
+.prev{display:flex;gap:8px;flex-wrap:wrap}.prev img{width:30%;max-width:140px;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);border-radius:var(--r1)}
+.res{margin-top:28px;border-top:2px solid var(--navy);padding-top:8px}.warn{background:var(--bad-bg);border:1px solid var(--bad-line);border-radius:var(--r1);padding:12px 14px;margin:12px 0}.err{color:var(--err)}
 .prev.one img{width:100%;max-width:420px;aspect-ratio:auto}
-.ba{position:relative;overflow:hidden;border:1px solid var(--line);background:#000}.ba img{width:100%;display:block}.ba .af{position:absolute;inset:0}.ba .af img{width:100%;height:100%;object-fit:cover}
-.arch{border:1px solid #d6cfc4;border-radius:10px;padding:8px 12px;margin:10px 0}.arch legend{font-weight:600;padding:0 6px}.vita{margin:10px 0}.vg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.vs{border:2px solid #d6cfc4;background:#fff;border-radius:10px;padding:4px 4px 3px;font:600 12px system-ui,sans-serif;color:#0b2236;width:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.vs i{display:block;width:30px;height:40px;border-radius:12px 12px 15px 15px;box-shadow:inset 0 -3px 6px rgba(120,100,70,.25),0 1px 2px rgba(0,0,0,.2)}.vs.on{border-color:#0b2236;box-shadow:0 0 0 2px #0b2236}
-.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}.ba .hd{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.6);z-index:2;pointer-events:none}.ba .hd:after{content:'◀ ▶';position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid #fff;border-radius:50%;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.2);box-shadow:0 0 6px rgba(0,0,0,.5)}.ba .tg{position:absolute;top:8px;background:rgba(11,34,54,.8);color:#fff;font-size:.8rem;padding:2px 8px}.ba .l{left:8px}.ba .r{right:8px}
-.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.pg figure{margin:0;background:#fff;border:1px solid var(--line)}.pg svg{width:100%;height:auto;display:block}
+.ba{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--black)}.ba img{width:100%;display:block}.ba .af{position:absolute;inset:0}.ba .af img{width:100%;height:100%;object-fit:cover}
+.arch{border:1px solid var(--line-2);border-radius:10px;padding:8px 12px;margin:10px 0}.arch legend{font-weight:600;padding:0 6px}.vita{margin:10px 0}.vg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.vs{border:2px solid var(--line-2);background:var(--surface);border-radius:10px;padding:4px 4px 3px;font:600 12px var(--f-body);color:var(--navy);width:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.vs i{display:block;width:30px;height:40px;border-radius:12px 12px 15px 15px;box-shadow:inset 0 -3px 6px rgba(120,100,70,.25),0 1px 2px rgba(0,0,0,.2)}.vs.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}.ba .hd{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--white);box-shadow:0 0 4px rgba(0,0,0,.6);z-index:2;pointer-events:none}.ba .hd:after{content:'\25C0 \25B6';position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid var(--white);border-radius:50%;color:var(--white);font-size:11px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.2);box-shadow:0 0 6px rgba(0,0,0,.5)}.ba .tg{position:absolute;top:8px;background:var(--shade);color:var(--white);font-size:.8rem;padding:2px 8px;border-radius:6px}.ba .l{left:8px}.ba .r{right:8px}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}.pg figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r1)}.pg svg{width:100%;height:auto;display:block}
 .pg figcaption{padding:8px 10px;font-size:.84rem;line-height:1.4}.pg figure:first-child{grid-column:1/-1}.pg figure:first-child svg{max-width:340px;margin:0 auto;display:block}
-.camb{border:0;cursor:pointer;font:inherit;width:100%;margin-top:14px;padding:14px}
-.cam{position:fixed;inset:0;background:#000;z-index:300;display:flex;flex-direction:column;color:#fff;overflow:auto}
+.camb{border:0;cursor:pointer;font:inherit;width:100%;margin-top:14px;padding:14px;justify-content:center}
+.cam{position:fixed;inset:0;background:var(--black);z-index:300;display:flex;flex-direction:column;color:var(--white);overflow:auto}
 .cam[hidden],.cam [hidden],.cam.pv .cambar{display:none!important}
-.camtop{display:flex;justify-content:flex-end;padding:8px 12px}.camtop button,#camflip{background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;padding:6px 10px}
+.camtop{display:flex;justify-content:flex-end;padding:8px 12px}.camtop button,#camflip{background:none;border:0;color:var(--white);font-size:1.6rem;cursor:pointer;padding:6px 10px}
 .camstage{position:relative;margin:0 auto;width:min(100%,calc(58vh * var(--ar,0.75)));aspect-ratio:var(--ar,0.75);background:#111;overflow:hidden}
 .camstage video,.camstage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .camstage .pill{position:absolute;left:50%;top:6%;transform:translateX(-50%);background:rgba(0,0,0,.75);padding:6px 14px;border-radius:20px;font-size:.9rem;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
-.camstage .count{position:absolute;right:6%;bottom:4%;font-size:3.2rem;font-weight:700;text-shadow:0 2px 6px #000}
+.camstage .count{position:absolute;right:6%;bottom:4%;font-size:3.2rem;font-weight:700;text-shadow:0 2px 6px var(--black)}
 .camtxt{padding:10px 18px 0}.camtxt h3{margin:4px 0;font-size:1.25rem}.camtxt p{margin:4px 0 8px;opacity:.85;font-size:.92rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:.78rem;padding:4px 9px;border-radius:14px;background:#333;color:#bbb}.chips span.on{background:#14532d;color:#bbf7d0}
-.chips span.on:before{content:"✓ "}
+.chips span.on:before{content:"\2713  "}
 .cambar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 18px}.cambar #camflip{justify-self:end}
 .shot{width:78px;height:78px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer}.shot svg{width:100%;height:100%;transform:rotate(-90deg)}
 .shot .bg{fill:#666;stroke:#ddd;stroke-width:5}.shot .pr{fill:none;stroke:#4ade80;stroke-width:6;stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6}
 .camprev{padding:10px 18px}.camprev img{width:100%;max-width:520px;display:block;margin:0 auto 12px}.camprev .btn{border:0;cursor:pointer;font:inherit}
-.ok{color:#1f7a4d;font-weight:600}
-.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.seg button{font:inherit;font-size:.88rem;padding:8px 12px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}.seg button.on{background:var(--navy);color:#fff}.seg.sm button{font-size:.82rem;padding:6px 10px}
-.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bg figure{margin:0;cursor:pointer;border:1px solid var(--line);background:#fff}.bg img{width:100%;display:block}.bg figcaption{font-size:.82rem;padding:4px 8px;font-weight:600}
-.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0}.ctl label{font-size:.88rem;font-weight:600;display:flex;flex-direction:column;gap:4px}.ctl select{font:inherit;padding:8px;border:1px solid var(--line);background:#fff}
-.ctl .ck2{flex-direction:row;align-items:center;font-weight:400}.btn.o2{background:#fff;color:var(--navy);border:1px solid var(--navy);cursor:pointer;font:inherit;padding:9px 14px}.wn{color:#b3261e;font-weight:600}
-.chart{margin:16px 0}.chart img{width:100%;height:auto;border:1px solid var(--line)}.chart figcaption{margin-top:6px}
-.vid{position:relative;aspect-ratio:16/9;background:#000;margin:6px 0 10px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;margin:0}
-iframe{width:100%;height:300px;border:0;background:var(--sand)}
+.ok{color:var(--ok);font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.seg button{font:inherit;font-size:.88rem;padding:8px 12px;border:1px solid var(--navy);border-radius:999px;background:var(--surface);color:var(--navy);cursor:pointer}.seg button.on{background:var(--navy);color:var(--on-dark)}.seg.sm button{font-size:.82rem;padding:6px 10px}
+.bg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.bg figure{margin:0;cursor:pointer;border:1px solid var(--line);background:var(--surface)}.bg img{width:100%;display:block}.bg figcaption{font-size:.82rem;padding:4px 8px;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0}.ctl label{font-size:.88rem;font-weight:600;display:flex;flex-direction:column;gap:4px}.ctl select{font:inherit;padding:8px;border:1px solid var(--line-2);border-radius:var(--r1);background:var(--surface)}
+.ctl .ck2{flex-direction:row;align-items:center;font-weight:400}.btn.o2{background:var(--surface);color:var(--navy);border:1px solid var(--navy);cursor:pointer;font:inherit;padding:9px 14px}.wn{color:var(--err);font-weight:600}
+.chart{margin:16px 0}.chart img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r1)}.chart figcaption{margin-top:6px}
+.vid{position:relative;aspect-ratio:16/9;background:var(--black);margin:6px 0 10px;border-radius:var(--r1);overflow:hidden}.vid iframe{position:absolute;inset:0;width:100%;height:100%;margin:0}
+iframe{width:100%;height:320px;border:0;background:var(--paper-2);display:block}
 ul.b,ol.b{padding-left:20px}ul.b li,ol.b li{margin:7px 0}
 .faq h3{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.faq h3:first-of-type{border:0;margin-top:0;padding-top:0}
-.contact{background:var(--navy);color:#fff}.contact a{color:#fff}.contact h2{color:#fff}.contact .kick{color:var(--taupe)}
-footer{background:#07151f;color:#aebdc9;font-size:.86rem;padding:22px 0}footer a{color:#fff}
-/* bottom bar */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1fr;height:58px}
-.bar a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:.93rem;background:var(--navy);color:#fff;border-left:1px solid rgba(255,255,255,.12)}
-.bar a:first-child{border:0}.bar a.dir{background:var(--taupe);color:#1d1a17}
+/* footer */
+footer{background:var(--navy);color:var(--on-dark-2);font-size:.92rem;padding:44px 0 30px}
+footer a{color:var(--on-dark)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.fg .fw{font-family:var(--f-display);font-size:1.5rem;color:var(--on-dark);line-height:1.15;margin:0 0 8px}
+.fg ul{list-style:none;margin:0;padding:0}.fg li{margin:4px 0}
+.fl{border-top:1px solid var(--dark-line);margin-top:26px;padding-top:16px;font-size:.84rem}
+/* mobile action bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:60px;background:var(--navy);border-top:1px solid var(--dark-line)}
+.bar a{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--on-dark);border-left:1px solid var(--dark-line)}
+.bar a:first-child{border:0}.bar a.dir{background:var(--on-dark);color:var(--navy)}
 @media(min-width:760px){
  body{padding-bottom:0}.bar{display:none}
- .hero h1{font-size:3.2rem}.hero.sm h1{font-size:2.5rem}.hero .wrap{padding-bottom:64px}
- .stats .wrap{grid-template-columns:repeat(4,1fr)}.sec{padding:76px 0}
- .about.has-dr{grid-template-columns:300px 1fr;gap:48px;align-items:start}
- .tl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
- .ap{grid-template-columns:repeat(3,1fr);gap:40px}.gal{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1.2fr;gap:44px}
- h2{font-size:1.9rem}
+ .sec{padding:88px 0}
+ .hh{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:64px}
+ .vs3{grid-template-columns:repeat(3,minmax(0,1fr))}.vs3 div{border-bottom:0;border-left:1px solid var(--line);padding:22px 26px}.vs3 div:first-child{border-left:0;padding-left:0}
+ .tx{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+ .tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+ .sc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+ .rv{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+ .about{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:start}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .iog{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fg{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+ .shead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
 }
+@media(min-width:1000px){.nav{display:flex}.top .btn{display:inline-flex}.burger{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 """
 
 HEAD_COMMON = ('<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
                '<meta name="theme-color" content="#0b2236">\n'
+               '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">\n'
                f'<link rel="icon" href="{FAVICON}">\n')
 
 SCRIPT = ("<script>document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',"
           "function(){document.getElementById('mn').checked=false})})</script>")
 
+ARCH_JS = r"""(function(){
+var box=document.getElementById('arch');if(!box)return;
+var NS='http://www.w3.org/2000/svg',W=400,H=320,T=0.62,ct=Math.cos(T),st=Math.sin(T);
+var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// lower arch, right molar to left molar: widths (mm-like units) of 12 crowns, no roots drawn
+var wd=[22,21,15,14,15,12,12,15,14,15,21,22],n=wd.length,teeth=[],span=0,i;
+for(i=0;i<n;i++)span+=wd[i];
+var acc=0;
+for(i=0;i<n;i++){var mid=acc+wd[i]/2;acc+=wd[i];var u=mid/span*2-1,a=u*1.32;
+ teeth.push({x:150*Math.sin(a),z:118*Math.cos(a)-40,a:a,w:wd[i]*0.92,d:wd[i]>20?20:15,h:20,lift:0,v:0,goal:0});}
+function P(x,y,z){return[W/2+x, H*0.56 - y*ct + z*st*0.55];}
+function hull(p){p=p.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
+ function cr(o,a,b){return(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])}
+ var lo=[],up=[],k;for(k=0;k<p.length;k++){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p[k])<=0)lo.pop();lo.push(p[k])}
+ for(k=p.length-1;k>=0;k--){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p[k])<=0)up.pop();up.push(p[k])}
+ up.pop();lo.pop();return lo.concat(up);}
+function corners(t,y){var c=Math.cos(t.a),s=Math.sin(t.a),r=[],q=[[-1,-1],[1,-1],[1,1],[-1,1]];
+ for(var k=0;k<4;k++){var lx=q[k][0]*t.w/2,lz=q[k][1]*t.d/2;r.push(P(t.x+lx*c+lz*s,y,t.z-lx*s+lz*c));}return r;}
+function rounded(pts,rad){var d='',m=pts.length;for(var k=0;k<m;k++){var a=pts[(k+m-1)%m],b=pts[k],c=pts[(k+1)%m];
+ var v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]],l1=Math.hypot(v1[0],v1[1])||1,l2=Math.hypot(v2[0],v2[1])||1,r=Math.min(rad,l1/2,l2/2);
+ var p1=[b[0]+v1[0]/l1*r,b[1]+v1[1]/l1*r],p2=[b[0]+v2[0]/l2*r,b[1]+v2[1]/l2*r];
+ d+=(k?'L':'M')+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'Q'+b[0].toFixed(1)+' '+b[1].toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);}
+ return d+'Z';}
+var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('aria-hidden','true');
+var pl=document.createElementNS(NS,'path');pl.setAttribute('class','pl');svg.appendChild(pl);
+var gs=[];
+var order=teeth.map(function(t,k){return k}).sort(function(a,b){return teeth[a].z-teeth[b].z});
+order.forEach(function(k){var g=document.createElementNS(NS,'g'),s=document.createElementNS(NS,'path'),c=document.createElementNS(NS,'path');
+ s.setAttribute('class','s');c.setAttribute('class','c');g.appendChild(s);g.appendChild(c);svg.appendChild(g);gs[k]={g:g,s:s,c:c};});
+box.appendChild(svg);
+function plinth(){var d='',k,a;for(var ring=0;ring<2;ring++){var R=ring?172:128,Z=ring?140:96;
+ for(k=0;k<=40;k++){a=-1.5+3*k/40;var p=P(R*Math.sin(a),-6,Z*Math.cos(a)-40);d+=(k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}}
+ pl.setAttribute('d',d);}
+plinth();
+var REST=8,pick=-1;
+function draw(){for(var k=0;k<n;k++){var t=teeth[k],top=t.h+t.lift,b=corners(t,0),u=corners(t,top);
+ gs[k].s.setAttribute('d',rounded(hull(b.concat(u)),3));
+ // one crease: the front edge of the chewing surface
+ gs[k].c.setAttribute('d','M'+u[2][0].toFixed(1)+' '+u[2][1].toFixed(1)+'L'+u[3][0].toFixed(1)+' '+u[3][1].toFixed(1));
+ gs[k].g.setAttribute('class',k===(pick<0?REST:pick)?'hi':'');}}
+function target(k){for(var j=0;j<n;j++){var dd=k<0?99:Math.abs(j-k);teeth[j].goal=k<0?0:16*Math.exp(-dd*dd/2.2);}}
+function nearest(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*W,y=(ev.clientY-r.top)/r.height*H,best=-1,bd=1e9;
+ for(var k=0;k<n;k++){var t=teeth[k],p=P(t.x,t.h,t.z),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=k}}return bd<70?best:-1;}
+var raf=0;
+function step(){var moving=false;for(var k=0;k<n;k++){var t=teeth[k];t.v=(t.v+(t.goal-t.lift)*0.12)*0.72;t.lift+=t.v;if(Math.abs(t.v)>0.01||Math.abs(t.goal-t.lift)>0.05)moving=true;else{t.lift=t.goal;t.v=0}}
+ draw();raf=moving?requestAnimationFrame(step):0;}
+function go(k){pick=k;target(k);if(still){for(var j=0;j<n;j++)teeth[j].lift=teeth[j].goal;draw();}else if(!raf)raf=requestAnimationFrame(step);}
+svg.addEventListener('pointermove',function(ev){var k=nearest(ev);if(k!==pick)go(k)});
+svg.addEventListener('pointerleave',function(){go(-1)});
+draw();
+})();
+"""
+
 
 def menu_items(home_page, has_gallery):
     p = "" if home_page else "index.html"
-    items = [("home", "Home", f"{p}#top" if home_page else "index.html"),
-             ("tooth", "Treatments", f"{p}#services"),
-             ("about", "About", f"{p}#about"),
-             ("list", "Our approach", f"{p}#approach")]
-    if has_gallery:
-        items.append(("photos", "Gallery", f"{p}#clinic"))
-    items.append(("guide", "Patient guides", f"{p}#guides"))
-    items += [("clock", "Timings", f"{p}#timings"), ("pin", "Location", f"{p}#location"),
-              ("faq", "FAQ", f"{p}#faq")]
-    return items
+    return [("home", "Home", "#top" if home_page else "index.html"),
+            ("tooth", "Treatments", f"{p}#services"),
+            ("faq", "Free AI smile check", "smile-check.html"),
+            ("photos", "The clinic", f"{p}#about"),
+            ("guide", "Patient guides", f"{p}#guides"),
+            ("clock", "Timings and location", f"{p}#visit"),
+            ("about", "Questions", f"{p}#faq")]
 
 
 def topbar(home_page=False):
-    lis = ""
-    for i, (ic, label, href) in enumerate(menu_items(home_page, bool(gallery))):
-        on = ' class="on"' if (i == 0 and home_page) else ""
-        lis += f'<li><a href="{href}"{on}><span class="bx">{svg(MENU_ICONS[ic], 22)}</span>{label}</a></li>'
-    mark = svg(f'<path d="{TOOTH}"/>', 22, 1.7)
+    p = "" if home_page else "index.html"
+    lis = "".join(f'<li><a href="{href}"><span class="bx">{svg(MENU_ICONS[ic], 22)}</span>{label}</a></li>'
+                  for ic, label, href in menu_items(home_page, bool(gallery)))
+    mark = svg(f'<path d="{TOOTH}"/>', 20, 1.7)
     return (f'<header class="top" id="top"><a class="brand" href="index.html"><span class="mk">{mark}</span>'
-            f'<span>{e(CLINIC)}</span></a>'
+            f'<span>Dr Tejas Pradhan<small>Dental Clinic, Jogeshwari East</small></span></a>'
+            f'<nav class="nav" aria-label="Main"><a href="{p}#services">Treatments</a><a href="smile-check.html">Smile check</a>'
+            f'<a href="{p}#about">The clinic</a><a href="{p}#visit">Visit</a></nav>'
+            f'<a class="btn" href="{WA}">Book on WhatsApp</a>'
             f'<input type="checkbox" id="mn" class="mnc" aria-label="Menu"><label for="mn" class="burger" aria-label="Open menu"><i></i><i></i><i></i></label>'
-            f'<nav class="menu"><label for="mn" class="cl" aria-label="Close menu">×</label><ul>{lis}</ul>'
-            f'<div class="mc">Call or WhatsApp<br><b>{PHONE}</b><br>{PHONE2}</div></nav></header>')
+            f'<nav class="menu" aria-label="Menu"><label for="mn" class="cl" aria-label="Close menu">×</label><ul>{lis}</ul>'
+            f'<div class="mc">Call or WhatsApp {PHONE} or {PHONE2}</div></nav></header>')
 
 
 def bottom_bar():
@@ -282,9 +420,14 @@ def bottom_bar():
 
 
 def footer():
-    return (f'<footer><div class="wrap">© {e(CLINIC)}, Jogeshwari East, Mumbai · Dr. Tejas Pradhan, '
-            f'Maharashtra State Dental Council Reg. No. A-20222.<br>General information only; treatment is decided '
-            f'after an examination.</div></footer>')
+    return (f'<footer><div class="wrap"><div class="fg">'
+            f'<div><p class="fw">{e(CLINIC)}</p><p>{e(ADDR)}</p></div>'
+            f'<div><ul><li><a href="tel:+918369187806">{PHONE}</a></li><li><a href="tel:+919167511565">{PHONE2}</a></li>'
+            f'<li><a href="{WA}">WhatsApp</a></li><li><a href="{MAPS}">Directions</a></li></ul></div>'
+            f'<div><ul><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy</a></li>'
+            f'<li><a href="terms.html">Terms</a></li><li><a href="refund-policy.html">Refunds and cancellations</a></li></ul></div>'
+            f'</div><p class="fl">Dr. Tejas Pradhan, Maharashtra State Dental Council Reg. No. A-20222. '
+            f'This website gives general information only. Your treatment is decided after an examination.</p></div></footer>')
 
 
 def one_liner(p):
@@ -293,7 +436,7 @@ def one_liner(p):
 
 SHORT = {
     "root-canal": "Save a painful or infected tooth instead of extracting it.",
-    "clear-aligners": "Nearly invisible, removable trays to straighten teeth.",
+    "clear-aligners": "Clear, removable trays to straighten teeth.",
     "braces": "Brackets and wires to straighten teeth and correct the bite.",
     "dental-implants": "A titanium post that replaces a missing tooth root.",
     "implant-overdenture": "A removable denture that snaps onto implants and stays firm.",
@@ -308,10 +451,15 @@ SHORT = {
 }
 
 
+def card_img(slug):
+    i = next((x for x in IMAGES if x["stem"] == f"card-{slug}"), None)
+    return f'<img src="{i["url"]}" alt="" loading="lazy" decoding="async">' if i else icon(slug, 30)
+
+
 def tlist(skip=None):
-    return '<div class="tl">' + "".join(
-        f'<a href="{p["slug"]}.html">{icon(p["slug"])}<div><span class="nm">{e(p["name"])}</span>'
-        f'<small>{e(SHORT.get(p["slug"], one_liner(p)))}</small></div><span class="ar">→</span></a>'
+    return '<div class="tx">' + "".join(
+        f'<a href="{p["slug"]}.html">{card_img(p["slug"])}<div><span class="nm">{e(p["name"])}</span>'
+        f'<small>{e(SHORT.get(p["slug"], one_liner(p)))}</small></div></a>'
         for p in PAGES if p["slug"] != skip) + "</div>"
 
 
@@ -319,7 +467,7 @@ def tlist(skip=None):
 HOME_FAQS = [
     ("Where is Dr Tejas Pradhan's Dental Clinic?",
      "Shop No. A-19, Aareshwar Society, opposite Dheeraj Darshan, Kokan Nagar Road, near Kokan Hospital, Jogeshwari East, Mumbai 400060."),
-    ("What are the clinic timings?", "Monday to Saturday, 12 noon to 2 pm and 6 pm to 9:30 pm. Sundays by appointment."),
+    ("What are the clinic timings?", "Monday to Saturday, 12 noon to 2 pm and 6 pm to 9:30 pm. Dr. Pradhan consults 12 to 2 pm and 7:30 to 9:30 pm. Sundays by appointment."),
     ("Do I need an appointment?", "Appointments are recommended. Call or WhatsApp +91 83691 87806 or +91 91675 11565."),
     ("Who is the dentist?", "Dr. Tejas Pradhan, registered with the Maharashtra State Dental Council, Reg. No. A-20222."),
     ("Do you do root canal treatment in Jogeshwari East?",
@@ -370,20 +518,27 @@ def home():
     faq = {"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                           for q, a in HOME_FAQS]}
-    og_img = f'<meta property="og:image" content="{BASE}/{hero_img["url"]}">\n' if hero_img else ""
+    og_img = f'<meta property="og:image" content="{BASE}/images/treatment-room.jpg">\n'
 
-    if hero_img:
-        hero_open, hero_bg = '<section class="hero">', img_tag(hero_img, lazy=False, cls="bg")
-    else:
-        hero_open, hero_bg = '<section class="hero plain">', WATERMARK
-    dr_block = f'<div class="dr">{img_tag(doctor_img)}</div>' if doctor_img else ""
-    gal = ""
-    if gallery:
-        gal = ('<section class="sec alt" id="clinic"><div class="wrap"><p class="kick">The clinic</p><h2>Inside the clinic</h2>'
-               '<div class="gal">' + "".join(
-                   f'<figure>{img_tag(i)}<figcaption>{e(i["caption"])}</figcaption></figure>' for i in gallery)
-               + "</div></div></section>")
-    faqs = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in HOME_FAQS)
+    def pic(stem, alt, lazy=True):
+        i = next((x for x in IMAGES if x["stem"] == stem), None)
+        if not i:
+            return ""
+        lz = 'loading="lazy" ' if lazy else 'fetchpriority="high" '
+        return f'<img src="{i["url"]}" alt="{e(alt)}" {lz}decoding="async">'
+
+    reviews = [
+        ("I always have a great and smooth experience here. The Doctor and staff are friendly, caring and courteous of your time … He explained very well what was going on.", "Preeti M."),
+        ("First of all thanks to Dr. Tejas who handled my ortho case so gracefully. Very kind and friendly in nature.", "Vivek S."),
+        ("Great experience. Me and my family know him almost from 7 to 8 years … Friendly nature.", "Pallavi P."),
+        ("Clean and hygienic clinic. Dr. Pradan was very very helpful and knew what he was doing at all times … Absolutely affordable.", "Joaquim S."),
+    ]
+    rv = "".join(f'<figure><blockquote>“{e(q)}”</blockquote><figcaption>{e(n)}, Google review</figcaption></figure>'
+                 for q, n in reviews)
+    faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in HOME_FAQS)
+    reviews_url = "https://search.google.com/local/reviews?placeid=ChIJV9kVZNG35zsRmYseOzciSOQ"
+    write_url = "https://search.google.com/local/writereview?placeid=ChIJV9kVZNG35zsRmYseOzciSOQ"
+    maps = "https://maps.google.com/maps?cid=16449435259581139865"
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -400,92 +555,93 @@ def home():
 </head>
 <body>
 {topbar(True)}
-{hero_open}
-  {hero_bg}
-  <div class="wrap">
-    <p class="kick" style="color:#d9c8b8">Family dental clinic · Jogeshwari East, Mumbai</p>
-    <h1>{e(CLINIC)}</h1>
-    <p>Check-ups, root canals, implants, braces and aligners on Kokan Nagar Road, near Kokan Hospital. Clear explanations and costs before any treatment starts.</p>
+<main>
+<section class="wrap hh">
+  <div>
+    <h1>Family dentistry in Jogeshwari East</h1>
+    <p class="lede">Dr. Tejas Pradhan and visiting specialists, on Kokan Nagar Road since 2012.</p>
     <div class="cta">
-      <a class="btn" href="{WA}">Book an appointment</a>
+      <a class="btn" href="{WA}">Book on WhatsApp</a>
       <a class="btn o" href="tel:+918369187806">Call {PHONE}</a>
     </div>
+    <p class="rate"><span class="stars" aria-hidden="true">★★★★★</span><a href="{reviews_url}">{RATING} on Google from {REVIEWS} reviews</a></p>
   </div>
+  <figure class="hh-img">{pic("treatment-room", "Treatment room with dental chair at the clinic in Jogeshwari East", lazy=False)}</figure>
 </section>
 
-<div class="stats"><div class="wrap">
-  <div><div class="num">{RATING} ★</div><span>Google rating · {REVIEWS} reviews</span></div>
-  <div><div class="num">6 days</div><span>Open Monday to Saturday</span></div>
-  <div><div class="num">{len(PAGES)}</div><span>Treatments offered</span></div>
-  <div><div class="num">RVG</div><span>Digital X-ray at the clinic</span></div>
+<div class="wrap"><div class="vs3">
+  <div><b>Open</b><p>Monday to Saturday, 12 to 2 pm and 6 to 9:30 pm. Sundays by appointment.</p></div>
+  <div><b>Find us</b><p>Kokan Nagar Road, near Kokan Hospital. <a href="{maps}">Directions</a></p></div>
+  <div><b>Call or WhatsApp</b><p><a href="tel:+918369187806">{PHONE}</a> or <a href="tel:+919167511565">{PHONE2}</a></p></div>
 </div></div>
 
-<section class="sec" id="about"><div class="wrap">
-  <div class="about{' has-dr' if doctor_img else ''}">
-    {dr_block}
-    <div>
-      <p class="kick">About the clinic</p>
-      <h2>Careful dental care for the whole family</h2>
-      <p>{e(CLINIC)} is a family dental practice in Jogeshwari East, Mumbai, led by Dr. Tejas Pradhan (Maharashtra State Dental Council Reg. No. A-20222). Families from Kokan Nagar, Poonam Nagar and Andheri East come here for check-ups, root canals, extractions, crowns, dentures, implants and orthodontic treatment.</p>
-      <p>The clinic uses digital RVG X-rays and sterilises every instrument before each patient. Treatment plans and costs are explained before any work begins.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec alt" id="services"><div class="wrap">
-  <p class="kick">Treatments</p><h2>What we treat</h2>
+<section class="sec" id="services"><div class="wrap">
+  <div class="shead"><h2>Treatments</h2><p>Every treatment starts with an examination. The plan and the cost are explained before any work begins.</p></div>
   {tlist()}
 </div></section>
 
-<section class="sec" id="approach"><div class="wrap">
-  <p class="kick">Our approach</p><h2>How every visit works</h2>
-  <div class="ap">
-    <div><div class="num">01</div><h3>Examine first</h3><p>Every treatment starts with an examination and, where needed, a digital RVG X-ray, so the plan is based on what we see.</p></div>
-    <div><div class="num">02</div><h3>Explain clearly</h3><p>Treatment plans and costs are explained before any work begins, so there are no surprises.</p></div>
-    <div><div class="num">03</div><h3>Treat safely</h3><p>Every instrument is sterilised before each patient, and treatment is done under local anaesthesia where needed.</p></div>
+<section class="sec dark on-dark" id="smile"><div class="wrap sc">
+  <div>
+    <h2>Free AI smile check</h2>
+    <p>Upload a selfie or photos of your teeth and get a short AI report to discuss at your visit.</p>
+    <div class="cta"><a class="btn" href="smile-check.html">Try the smile check</a><a class="btn o" href="smile-design.html">AI smile design</a></div>
+    <p class="small-note">The AI report is a rough guide, not a diagnosis. Your dentist examines you before any treatment.</p>
+  </div>
+  <div class="arch-fig" id="arch"></div>
+</div></section>
+
+<section class="sec" id="reviews"><div class="wrap">
+  <div class="shead"><h2>What patients say</h2><p>{RATING} on Google from {REVIEWS} reviews. <a href="{reviews_url}">Read them all</a> or <a href="{write_url}">write one</a>.</p></div>
+  <div class="rv">{rv}</div>
+</div></section>
+
+<section class="sec alt" id="about"><div class="wrap about">
+  <div class="gal">
+    <figure class="w">{pic("clinic-room", "Two dental chairs in the treatment room")}</figure>
+    <figure>{pic("clinic-entrance", "Clinic entrance and waiting area")}</figure>
+    <figure>{pic("clinic-seating", "Waiting area seating")}</figure>
+  </div>
+  <div>
+    <h2>A family practice, run by one dentist</h2>
+    <p>Dr. Tejas Pradhan (Maharashtra State Dental Council Reg. No. A-20222) sees patients from Kokan Nagar, Poonam Nagar and Andheri East. An implantologist, oral surgeon, orthodontist and endodontist visit for specialist work.</p>
+    <ol class="steps">
+      <li><div><b>Examine first</b>A check-up and, where needed, a digital RVG X-ray.</div></li>
+      <li><div><b>Explain clearly</b>The plan and the cost before any work begins.</div></li>
+      <li><div><b>Treat carefully</b>Instruments sterilised before every patient.</div></li>
+    </ol>
   </div>
 </div></section>
 
-{gal}
-<section class="sec alt" id="guides"><div class="wrap">
-  <p class="kick">Patient guides</p><h2>Guides and aftercare</h2>
+<section class="sec" id="guides"><div class="wrap">
+  <div class="shead"><h2>Patient guides</h2><p>Aftercare instructions and plain explanations to read at home.</p></div>
   {guides_list()}
 </div></section>
 
-<section class="sec" id="timings"><div class="wrap narrow">
-  <p class="kick">Timings</p><h2>Clinic timings</h2>
-  <table>
-    <tr><td>Monday – Saturday</td><td>11:00 am – 2:30 pm<br>5:30 pm – 9:00 pm</td></tr>
-    <tr><td>Sunday</td><td>By appointment</td></tr>
-  </table>
-  <p class="muted">Appointments recommended. Call or WhatsApp {PHONE} or {PHONE2}.</p>
-</div></section>
-
-<section class="sec alt" id="location"><div class="wrap two">
+<section class="sec alt" id="visit"><div class="wrap two">
   <div>
-    <p class="kick">Location</p><h2>Find the clinic</h2>
+    <h2>Visit the clinic</h2>
+    <table class="hrs">
+      <tr><td>Monday to Saturday</td><td>12 to 2 pm<br>6 to 9:30 pm</td></tr>
+      <tr><td>Doctor's consultation</td><td>12 to 2 pm<br>7:30 to 9:30 pm</td></tr>
+      <tr><td>Sunday</td><td>By appointment</td></tr>
+    </table>
     <p>{e(ADDR)}</p>
-    <p><a href="{MAPS}">Open in Google Maps</a></p>
-    <p class="muted">Wheelchair-accessible entrance · Parking available · Cash, UPI and card/NFC accepted</p>
+    <p class="muted">Wheelchair-accessible entrance and parking. Cash, UPI and card accepted.</p>
+    <div class="cta"><a class="btn" href="{WA}">Book on WhatsApp</a><a class="btn o" href="{maps}">Directions</a></div>
   </div>
-  <iframe loading="lazy" title="Map to {e(CLINIC)}"
-    src="https://www.google.com/maps?q=Dr+Tejas+Pradhan's+Dental+Clinic,+Kokan+Nagar,+Jogeshwari+East,+Mumbai&amp;output=embed"></iframe>
+  <div class="map"><iframe loading="lazy" title="Map to {e(CLINIC)}"
+    src="https://www.google.com/maps?q=Dr+Tejas+Pradhan's+Dental+Clinic,+Kokan+Nagar,+Jogeshwari+East,+Mumbai&amp;output=embed"></iframe></div>
 </div></section>
 
-<section class="sec" id="faq"><div class="wrap narrow faq">
-  <p class="kick">Questions</p><h2>Frequently asked questions</h2>
-  {faqs}
+<section class="sec" id="faq"><div class="wrap narrow">
+  <h2>Questions</h2>
+  <div class="qa">{faqs}</div>
 </div></section>
-
-<section class="sec contact" id="contact"><div class="wrap">
-  <p class="kick">Contact</p><h2>Book your visit</h2>
-  <p>Call or WhatsApp, and we will confirm your appointment.</p>
-  <p><a href="tel:+918369187806">{PHONE}</a> · <a href="tel:+919167511565">{PHONE2}</a></p>
-  <div class="cta"><a class="btn" href="{WA}">WhatsApp us</a><a class="btn o" href="{MAPS}">Directions</a></div>
-</div></section>
+</main>
 {footer()}
 {bottom_bar()}
 {SCRIPT}
+<script>{ARCH_JS}</script>
 </body>
 </html>
 """
@@ -577,13 +733,11 @@ def page(p):
 <body>
 {topbar(False)}
 <section class="hero plain sm">
-  {WATERMARK}
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> › {e(p["name"])}</div>
-    <p class="kick" style="color:#d9c8b8">Treatment</p>
     <h1>{e(p["title"])}</h1>
     <p>{e(CLINIC)}, Kokan Nagar Road, Jogeshwari East</p>
-    <div class="cta"><a class="btn" href="{WA}">Book an appointment</a><a class="btn o" href="tel:+918369187806">Call {PHONE}</a></div>
+    <div class="cta"><a class="btn" href="{WA}">Book on WhatsApp</a><a class="btn o" href="tel:+918369187806">Call {PHONE}</a></div>
   </div>
 </section>
 <section class="sec"><div class="wrap narrow">
@@ -604,7 +758,7 @@ def page(p):
 <p>Dr. Tejas Pradhan, Maharashtra State Dental Council Reg. No. A-20222. <a href="{MAPS}">Open in Google Maps</a></p>
 <p class="muted">This page gives general information. Your treatment is decided after an examination at the clinic.</p>
 </div></section>
-<section class="sec alt"><div class="wrap"><p class="kick">More</p><h2>Other treatments</h2>{tlist(p["slug"])}</div></section>
+<section class="sec alt"><div class="wrap"><h2>Other treatments</h2>{tlist(p["slug"])}</div></section>
 {footer()}
 {bottom_bar()}
 {SCRIPT}
@@ -651,13 +805,11 @@ def guide_page(slug, title, h1, kick, desc, body, faqs=None):
 <body>
 {topbar(False)}
 <section class="hero plain sm">
-  {WATERMARK}
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> › {e(h1)}</div>
-    <p class="kick" style="color:#d9c8b8">{e(kick)}</p>
     <h1>{e(title)}</h1>
     <p>{e(CLINIC)}, Kokan Nagar Road, Jogeshwari East</p>
-    <div class="cta"><a class="btn" href="{WA}">Book an appointment</a><a class="btn o" href="tel:+918369187806">Call {PHONE}</a></div>
+    <div class="cta"><a class="btn" href="{WA}">Book on WhatsApp</a><a class="btn o" href="tel:+918369187806">Call {PHONE}</a></div>
   </div>
 </section>
 <section class="sec"><div class="wrap narrow">
@@ -670,7 +822,7 @@ def guide_page(slug, title, h1, kick, desc, body, faqs=None):
 <p>Monday to Saturday, 12 noon – 2 pm and 6 pm – 9:30 pm. Sundays by appointment. Call or WhatsApp {PHONE} or {PHONE2}.</p>
 <p class="muted">General information only. Follow the instructions your own dentist gives you, and treatment is decided after an examination.</p>
 </div></section>
-<section class="sec alt"><div class="wrap"><p class="kick">More</p><h2>Treatments</h2>{tlist()}</div></section>
+<section class="sec alt"><div class="wrap"><h2>Treatments</h2>{tlist()}</div></section>
 {footer()}
 {bottom_bar()}
 {SCRIPT}

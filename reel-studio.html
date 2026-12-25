@@ -5,138 +5,222 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b2236">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2236' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.3 5 .6 2 .7 4.3 1.2 6 .3 1 1 1.8 1.8 1.8 1.3 0 1.4-2.2 2-4 .3-1 .8-1.5 1.7-1.5s1.4.5 1.7 1.5c.6 1.8.7 4 2 4 .8 0 1.5-.8 1.8-1.8.5-1.7.6-4 1.2-6 .5-1.6 1.3-3 1.3-5C21 4.8 19.2 3 17 3c-1.7 0-2.6.8-5 .8S8.7 3 7 3z'/%3E%3C/svg%3E">
 <title>Reel studio | Dr Tejas Pradhan&#x27;s Dental Clinic</title>
 <meta name="description" content="Staff tool for making patient reels.">
 <link rel="canonical" href="https://tejas200567.github.io/tejas-dental/reel-studio.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "url": "https://tejas200567.github.io/tejas-dental/reel-studio.html", "name": "Reel studio", "inLanguage": "en-IN", "provider": {"@id": "https://tejas200567.github.io/tejas-dental/#clinic"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tejas200567.github.io/tejas-dental/"}, {"@type": "ListItem", "position": 2, "name": "Reel studio", "item": "https://tejas200567.github.io/tejas-dental/reel-studio.html"}]}}</script>
 <style>
-.iog{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}@media(min-width:760px){.iog{grid-template-columns:repeat(3,1fr)}}
-.ioc{display:block;border-radius:14px;overflow:hidden;background:#0d1b2a;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.ioc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.ioc span{display:block;padding:8px 10px;font-size:.85rem;line-height:1.3}
-.ioc b{color:#d9c8b8;margin-right:4px}
-:root{--ink:#1d1a17;--navy:#0b2236;--navy2:#143550;--sand:#e8e0d6;--cream:#faf7f2;--taupe:#b79f8c;--taupe-d:#8a705a;--muted:#6b645c;--line:#e3dbd0;--wa:#1faa59}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:var(--cream);padding-bottom:62px}
-a{color:var(--navy2)}img{max-width:100%;display:block}
-h1,h2,h3.sf,.num,.nm{font-family:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;font-weight:400}
-h2{font-size:1.55rem;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;margin:6px 0 18px}
-h3{font-size:1.02rem;line-height:1.4;margin:22px 0 4px}
-.kick{font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe-d);margin:0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}.narrow{max-width:780px}
-.muted{color:var(--muted);font-size:.93rem}
-/* top bar + menu */
-.top{position:sticky;top:0;z-index:70;background:#fff;border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:ui-serif,Georgia,serif;font-size:1.02rem;line-height:1.15;letter-spacing:.02em}
-.brand .mk{flex:none;width:38px;height:38px;background:var(--navy);color:#fff;display:grid;place-items:center}
-.burger{cursor:pointer;width:44px;height:44px;display:grid;place-content:center;gap:6px}.burger i{display:block;width:26px;height:2px;background:var(--ink)}
+/* hallmark · redesign 2026-12 · genre: editorial · theme: custom (paper, navy ink, one cobalt signal; Newsreader + Instrument Sans) · signature: the real treatment room beside the booking actions; hairline arch in the smile-check band */
+/* critique: page leads with the clinic's own room and hours, not stock; no eyebrows, no counting strip, no invented figures; tool pages keep their own controls */
+:root{
+ --paper:#f6f3ee;--paper-2:#ede7dd;--surface:#ffffff;--ink:#16212c;--ink-2:#3b4855;--muted:#5d6670;--line:#e0d8cc;--line-2:#cfc5b6;
+ --navy:#0b2236;--navy-2:#16395a;--accent:#2a4fa0;--accent-2:#dde5f5;--wa:#16884a;--on-dark:#f6f3ee;--on-dark-2:#b9c5d1;--dark-line:rgba(246,243,238,.16);
+ --warn-bg:#fff6e4;--warn-line:#e7d19c;--bad-bg:#fdeeee;--bad-line:#e2a0a0;--err:#b3261e;--ok:#1f7a4d;--black:#000;--white:#fff;--shade:rgba(11,34,54,.82);
+ --f-display:"Newsreader",ui-serif,Georgia,serif;--f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --r1:8px;--r2:14px;--r3:22px;--max:1120px;--measure:66ch;--gut:clamp(18px,4vw,40px);
+ --navy2:var(--navy-2);--sand:var(--paper-2);--cream:var(--paper);--taupe:var(--accent);--taupe-d:var(--accent)
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);padding-bottom:64px}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3.sf,.num,.nm{font-family:var(--f-display);font-weight:500;color:var(--ink);overflow-wrap:break-word;min-width:0}
+h1{font-size:clamp(2.3rem,6.4vw,4.1rem);line-height:1.04;letter-spacing:-.012em;margin:0 0 18px}
+h2{font-family:var(--f-display);font-weight:500;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.12;letter-spacing:-.006em;margin:0 0 18px;overflow-wrap:break-word;min-width:0}
+h3{font-size:1.06rem;line-height:1.4;margin:22px 0 6px;font-weight:600}
+.kick{font-size:.88rem;color:var(--muted);margin:0 0 4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}.narrow{max-width:calc(var(--measure) + 2*var(--gut))}
+.muted{color:var(--muted);font-size:.94rem}
+.lede{font-size:clamp(1.08rem,1.6vw,1.22rem);color:var(--ink-2);max-width:36ch;margin:0}
+/* header */
+.top{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line);height:68px;display:flex;align-items:center;gap:20px;padding:0 var(--gut)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:1.12rem;line-height:1.1;margin-right:auto;min-width:0}
+.brand .mk{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--on-dark);display:grid;place-items:center}
+.brand small{display:block;font-family:var(--f-body);font-size:.78rem;color:var(--muted)}
+.nav{display:none;gap:26px}.nav a{color:var(--ink);text-decoration:none;font-size:.95rem}.nav a:hover{color:var(--accent)}
+.top .btn{display:none;padding:10px 18px}
+.burger{cursor:pointer;width:44px;height:44px;display:grid;place-content:center;gap:6px;border-radius:50%}.burger i{display:block;width:22px;height:1.5px;background:var(--ink)}
 .mnc{position:absolute;opacity:0;pointer-events:none}
-.menu{display:none;position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;padding-bottom:40px}
+.mnc:focus-visible+.burger{outline:2px solid var(--accent);outline-offset:2px}
+.menu{display:none;position:fixed;inset:0;z-index:60;background:var(--paper);overflow:auto;padding:0 0 40px}
 .mnc:checked~.menu{display:block}
-.menu .cl{background:var(--sand);height:76px;display:grid;place-items:center;cursor:pointer;font-size:1.6rem;line-height:1}
-.menu ul{list-style:none;margin:26px 22px;padding:0}
-.menu li a{display:flex;align-items:center;gap:20px;padding:10px 14px;text-decoration:none;color:var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:1rem}
-.menu li a .bx{flex:none;width:76px;height:46px;border:1px solid var(--line);display:grid;place-items:center;background:#fff;color:#444}
-.menu li a.on{background:var(--navy);color:#fff}.menu li a.on .bx{background:var(--sand);color:var(--navy)}
-.menu .mc{margin:0 22px;padding:16px;background:#f6f1ea;border:1px solid var(--line);text-align:center;font-size:.95rem}
-/* hero */
-.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;display:flex;align-items:flex-end;min-height:min(80vh,620px)}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,54,.35) 0%,rgba(11,34,54,.78) 100%);z-index:1}
-.hero.plain:before{background:radial-gradient(circle at 85% 15%,rgba(183,159,140,.28),transparent 55%),linear-gradient(135deg,#0b2236,#143550)}
-.hero .wm{position:absolute;right:-40px;top:20px;width:340px;height:340px;opacity:.07;color:#fff;z-index:1}
-.hero .wrap{position:relative;z-index:2;padding-top:60px;padding-bottom:44px;width:100%}
-.hero h1{font-size:2.15rem;line-height:1.15;margin:10px 0 14px;letter-spacing:.005em}
-.hero p{margin:0 0 8px;max-width:620px;opacity:.95}
-.hero.sm{min-height:0}.hero.sm .wrap{padding-top:34px;padding-bottom:32px}.hero.sm h1{font-size:1.9rem}
-.crumb{font-size:.86rem;opacity:.85;margin-bottom:6px}.crumb a{color:#fff}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-block;text-decoration:none;padding:13px 24px;font-weight:600;letter-spacing:.04em;font-size:.92rem;background:var(--taupe);color:#1d1a17;border:1px solid var(--taupe)}
-.btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-/* stats */
-.stats{background:var(--navy);color:#fff}.stats .wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;padding-top:34px;padding-bottom:34px}
-.stats .num{font-size:2.3rem;line-height:1;color:#fff}.stats span{display:block;margin-top:8px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8;line-height:1.4}
+.menu .cl{display:grid;place-items:center;height:68px;cursor:pointer;font-size:1.8rem;line-height:1;border-bottom:1px solid var(--line)}
+.menu ul{list-style:none;margin:10px var(--gut);padding:0}
+.menu li a{display:flex;align-items:center;gap:16px;padding:14px 4px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:1.45rem;border-bottom:1px solid var(--line)}
+.menu li a .bx{flex:none;width:28px;color:var(--muted);display:grid;place-items:center}
+.menu .mc{margin:22px var(--gut);font-size:.98rem;color:var(--ink-2)}
+/* buttons */
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:14px 24px;font-weight:600;font-size:.98rem;line-height:1.2;border-radius:999px;background:var(--navy);color:var(--on-dark);border:1px solid var(--navy);transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.btn:hover{background:var(--navy-2);border-color:var(--navy-2)}.btn:active{transform:translateY(1px)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line-2)}.btn.o:hover{border-color:var(--ink);background:transparent}
+.btn.wa{background:var(--navy);border-color:var(--navy);color:var(--on-dark)}
+.on-dark .btn{background:var(--on-dark);color:var(--navy);border-color:var(--on-dark)}.on-dark .btn:hover{background:var(--white)}
+.on-dark .btn.o{background:transparent;color:var(--on-dark);border-color:var(--dark-line)}.on-dark .btn.o:hover{border-color:var(--on-dark)}
+/* home hero */
+.hh{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px;padding-bottom:40px}
+.hh-img{margin:0;border-radius:var(--r3);overflow:hidden;background:var(--paper-2);aspect-ratio:4/3}
+.hh-img img{width:100%;height:100%;object-fit:cover}
+.rate{margin:18px 0 0;font-size:.95rem;color:var(--ink-2)}.rate a{color:var(--ink-2)}
+.stars{color:var(--accent);letter-spacing:.1em;margin-right:6px}
+/* visit strip */
+.vs3{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vs3 div{padding:18px 0;border-bottom:1px solid var(--line)}.vs3 div:last-child{border:0}
+.vs3 b{display:block;font-weight:600;font-size:.9rem;color:var(--muted);margin-bottom:2px}
+.vs3 p{margin:0;font-size:1rem;line-height:1.5}
+/* sub-page head (was the navy band) */
+.hero{position:relative;background:var(--paper);color:var(--ink);overflow:hidden}
+.hero .bg,.hero .wm{display:none}
+.hero .wrap{position:relative;padding-top:34px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0 12px}
+.hero p{margin:0;color:var(--ink-2);max-width:60ch}
+.crumb{font-size:.9rem;color:var(--muted)}.crumb a{color:var(--muted)}
 /* sections */
-.sec{padding:52px 0}.sec.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.about{display:grid;gap:26px}.about .dr{aspect-ratio:4/5;background:var(--sand);max-width:340px;overflow:hidden}.about .dr img{width:100%;height:100%;object-fit:cover}
+.sec{padding:56px 0}.sec.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec.dark,.contact{background:var(--navy);color:var(--on-dark)}.sec.dark h2,.contact h2,.sec.dark h3{color:var(--on-dark)}.sec.dark a,.contact a{color:var(--on-dark)}.sec.dark .muted,.contact .muted{color:var(--on-dark-2)}
+.shead{display:grid;gap:8px;margin-bottom:26px}.shead p{margin:0;color:var(--muted);max-width:52ch}
+/* treatment index */
+.tx{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+.tx a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tx img{width:76px;height:57px;object-fit:cover;border-radius:var(--r1);background:var(--paper-2)}
+.tx .nm{display:block;font-size:1.22rem;line-height:1.2}.tx small{display:block;color:var(--muted);font-size:.92rem;line-height:1.4;margin-top:3px}
+.tx a:hover .nm{color:var(--accent)}
 .tl{border-top:1px solid var(--line)}
-.tl a{display:grid;grid-template-columns:44px 1fr 22px;gap:16px;align-items:center;padding:18px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.tl .ic{color:var(--taupe-d)}.tl .nm{font-size:1.22rem;color:var(--navy);line-height:1.25}.tl small{display:block;color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:2px}
-.tl .ar{color:var(--taupe-d);font-size:1.3rem}.tl a:hover .nm{text-decoration:underline}
-.ap{display:grid;gap:26px}.ap .num{font-size:2.6rem;color:var(--taupe);line-height:1}.ap h3{margin:6px 0 6px;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sand)}
-.gal figcaption{font-size:.82rem;color:var(--muted);padding-top:6px;line-height:1.35}
+.tl a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tl .ic{color:var(--accent)}.tl .nm{font-size:1.16rem;line-height:1.25}.tl small{display:block;color:var(--muted);font-size:.92rem;line-height:1.45;margin-top:2px}
+.tl .ar{display:none}.tl a:hover .nm{color:var(--accent)}
+/* smile-check band + hairline arch */
+.sc{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.sc p{color:var(--on-dark-2);max-width:44ch;margin:0}
+.arch-fig{width:100%;max-width:460px;margin:0 auto;aspect-ratio:5/4;color:var(--on-dark-2)}
+.arch-fig svg{width:100%;height:100%;display:block;overflow:visible}
+.arch-fig .s{fill:var(--navy);stroke:currentColor;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.arch-fig .c{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke}
+.arch-fig .hi .s{stroke:var(--on-dark);stroke-width:1.6}
+.arch-fig .pl{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:1;vector-effect:non-scaling-stroke}
+.small-note{font-size:.86rem;color:var(--on-dark-2);margin-top:14px}
+/* reviews */
+.rv{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.rv figure{margin:0;padding:22px 0;border-bottom:1px solid var(--line)}
+.rv blockquote{margin:0;font-family:var(--f-display);font-size:1.28rem;line-height:1.4}
+.rv figcaption{margin-top:10px;font-size:.92rem;color:var(--muted)}
+/* clinic + about */
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r2);background:var(--paper-2)}
+.gal figure.w{grid-column:1/-1}.gal figure.w img{aspect-ratio:16/10}
+.gal figcaption{font-size:.86rem;color:var(--muted);padding-top:6px;line-height:1.35}
+.steps{list-style:none;padding:0;margin:22px 0 0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.steps li:before{content:counter(s);font-family:var(--f-display);font-size:1.3rem;color:var(--accent);line-height:1.3}
+.steps b{display:block}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px;margin:22px 0 0;padding:0;list-style:none}
+.facts li{border-top:1px solid var(--line);padding-top:10px;font-size:.95rem;color:var(--ink-2)}
+.facts b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.3rem;color:var(--ink)}
+/* visit */
+.hrs{border-collapse:collapse;width:100%;margin:6px 0 14px}.hrs td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}.hrs td:first-child{color:var(--muted);width:44%}
+.map{border-radius:var(--r2);overflow:hidden;border:1px solid var(--line)}
+/* faq */
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;position:relative;font-weight:600;font-size:1.04rem}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"+";position:absolute;right:4px;top:14px;font-size:1.4rem;font-weight:400;color:var(--muted)}
+.qa details[open] summary:after{content:"\2212"}
+.qa details p{margin:0 0 18px;color:var(--ink-2);max-width:var(--measure)}
+/* shared content parts */
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.cards{display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}.card .ph svg,.card .ph img{width:100%;height:auto;display:block}.card .cb{padding:16px 18px}.card .cb ul{margin:8px 0}
+.iog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.ioc{display:block;border-radius:var(--r2);overflow:hidden;background:var(--navy);color:var(--on-dark);text-decoration:none}
+.ioc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ioc span{display:block;padding:8px 10px;font-size:.85rem;line-height:1.3}.ioc b{color:var(--accent-2);margin-right:4px}
 table{border-collapse:collapse;width:100%}td{padding:10px 2px;border-bottom:1px solid var(--line);vertical-align:top}
-.two{display:grid;gap:26px}
-.cards{display:grid;gap:18px}@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:#fff;border:1px solid var(--line)}.card .ph svg,.card .ph img{width:100%;height:auto;display:block}.card .cb{padding:16px 18px}.card .cb ul{margin:8px 0}
-.dv summary{cursor:pointer;color:var(--navy2);font-weight:600;padding:6px 0}.dv .vid{margin-top:8px}
+.dv summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}.dv .vid{margin-top:8px}
 .cmpw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 8px}.cmp{border-collapse:collapse;min-width:820px;width:100%;font-size:.9rem;line-height:1.45}
-.cmp th,.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;background:#fff}.cmp th{background:var(--navy);color:#fff;font-weight:400}.cmp td:first-child{font-weight:600;background:var(--cream);position:sticky;left:0}
-.note{background:#fff7e6;border:1px solid #ecd9a8;padding:12px 14px;margin:16px 0;font-size:.95rem}
-.scf label{display:block;margin:14px 0;font-weight:600}.scf input[type=text],.scf input:not([type]),.scf input[name=phone]{display:block;width:100%;font:inherit;padding:12px;border:1px solid var(--line);background:#fff;margin-top:6px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;background:var(--surface)}.cmp th{background:var(--navy);color:var(--on-dark);font-weight:500}.cmp td:first-child{font-weight:600;background:var(--paper);position:sticky;left:0}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r1);padding:12px 14px;margin:16px 0;font-size:.95rem}
+.scf label{display:block;margin:14px 0;font-weight:600}.scf input[type=text],.scf input:not([type]),.scf input[name=phone]{display:block;width:100%;font:inherit;padding:12px;border:1px solid var(--line-2);border-radius:var(--r1);background:var(--surface);margin-top:6px}
 .scf input[type=file]{display:block;margin-top:6px;font:inherit;width:100%}.scf .ck{font-weight:400;font-size:.92rem}.scf .ck input{margin-right:8px}.scf button{border:0;cursor:pointer;font:inherit;margin-top:8px}
-.prev{display:flex;gap:8px;flex-wrap:wrap}.prev img{width:30%;max-width:140px;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
-.res{margin-top:28px;border-top:2px solid var(--navy);padding-top:8px}.warn{background:#fdecec;border:1px solid #e59a9a;padding:12px 14px;margin:12px 0}.err{color:#b3261e}
+.prev{display:flex;gap:8px;flex-wrap:wrap}.prev img{width:30%;max-width:140px;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);border-radius:var(--r1)}
+.res{margin-top:28px;border-top:2px solid var(--navy);padding-top:8px}.warn{background:var(--bad-bg);border:1px solid var(--bad-line);border-radius:var(--r1);padding:12px 14px;margin:12px 0}.err{color:var(--err)}
 .prev.one img{width:100%;max-width:420px;aspect-ratio:auto}
-.ba{position:relative;overflow:hidden;border:1px solid var(--line);background:#000}.ba img{width:100%;display:block}.ba .af{position:absolute;inset:0}.ba .af img{width:100%;height:100%;object-fit:cover}
-.arch{border:1px solid #d6cfc4;border-radius:10px;padding:8px 12px;margin:10px 0}.arch legend{font-weight:600;padding:0 6px}.vita{margin:10px 0}.vg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.vs{border:2px solid #d6cfc4;background:#fff;border-radius:10px;padding:4px 4px 3px;font:600 12px system-ui,sans-serif;color:#0b2236;width:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.vs i{display:block;width:30px;height:40px;border-radius:12px 12px 15px 15px;box-shadow:inset 0 -3px 6px rgba(120,100,70,.25),0 1px 2px rgba(0,0,0,.2)}.vs.on{border-color:#0b2236;box-shadow:0 0 0 2px #0b2236}
-.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}.ba .hd{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.6);z-index:2;pointer-events:none}.ba .hd:after{content:'◀ ▶';position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid #fff;border-radius:50%;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.2);box-shadow:0 0 6px rgba(0,0,0,.5)}.ba .tg{position:absolute;top:8px;background:rgba(11,34,54,.8);color:#fff;font-size:.8rem;padding:2px 8px}.ba .l{left:8px}.ba .r{right:8px}
-.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.pg figure{margin:0;background:#fff;border:1px solid var(--line)}.pg svg{width:100%;height:auto;display:block}
+.ba{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--black)}.ba img{width:100%;display:block}.ba .af{position:absolute;inset:0}.ba .af img{width:100%;height:100%;object-fit:cover}
+.arch{border:1px solid var(--line-2);border-radius:10px;padding:8px 12px;margin:10px 0}.arch legend{font-weight:600;padding:0 6px}.vita{margin:10px 0}.vg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.vs{border:2px solid var(--line-2);background:var(--surface);border-radius:10px;padding:4px 4px 3px;font:600 12px var(--f-body);color:var(--navy);width:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.vs i{display:block;width:30px;height:40px;border-radius:12px 12px 15px 15px;box-shadow:inset 0 -3px 6px rgba(120,100,70,.25),0 1px 2px rgba(0,0,0,.2)}.vs.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}.ba .hd{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--white);box-shadow:0 0 4px rgba(0,0,0,.6);z-index:2;pointer-events:none}.ba .hd:after{content:'\25C0 \25B6';position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid var(--white);border-radius:50%;color:var(--white);font-size:11px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.2);box-shadow:0 0 6px rgba(0,0,0,.5)}.ba .tg{position:absolute;top:8px;background:var(--shade);color:var(--white);font-size:.8rem;padding:2px 8px;border-radius:6px}.ba .l{left:8px}.ba .r{right:8px}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}.pg figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r1)}.pg svg{width:100%;height:auto;display:block}
 .pg figcaption{padding:8px 10px;font-size:.84rem;line-height:1.4}.pg figure:first-child{grid-column:1/-1}.pg figure:first-child svg{max-width:340px;margin:0 auto;display:block}
-.camb{border:0;cursor:pointer;font:inherit;width:100%;margin-top:14px;padding:14px}
-.cam{position:fixed;inset:0;background:#000;z-index:300;display:flex;flex-direction:column;color:#fff;overflow:auto}
+.camb{border:0;cursor:pointer;font:inherit;width:100%;margin-top:14px;padding:14px;justify-content:center}
+.cam{position:fixed;inset:0;background:var(--black);z-index:300;display:flex;flex-direction:column;color:var(--white);overflow:auto}
 .cam[hidden],.cam [hidden],.cam.pv .cambar{display:none!important}
-.camtop{display:flex;justify-content:flex-end;padding:8px 12px}.camtop button,#camflip{background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;padding:6px 10px}
+.camtop{display:flex;justify-content:flex-end;padding:8px 12px}.camtop button,#camflip{background:none;border:0;color:var(--white);font-size:1.6rem;cursor:pointer;padding:6px 10px}
 .camstage{position:relative;margin:0 auto;width:min(100%,calc(58vh * var(--ar,0.75)));aspect-ratio:var(--ar,0.75);background:#111;overflow:hidden}
 .camstage video,.camstage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .camstage .pill{position:absolute;left:50%;top:6%;transform:translateX(-50%);background:rgba(0,0,0,.75);padding:6px 14px;border-radius:20px;font-size:.9rem;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
-.camstage .count{position:absolute;right:6%;bottom:4%;font-size:3.2rem;font-weight:700;text-shadow:0 2px 6px #000}
+.camstage .count{position:absolute;right:6%;bottom:4%;font-size:3.2rem;font-weight:700;text-shadow:0 2px 6px var(--black)}
 .camtxt{padding:10px 18px 0}.camtxt h3{margin:4px 0;font-size:1.25rem}.camtxt p{margin:4px 0 8px;opacity:.85;font-size:.92rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:.78rem;padding:4px 9px;border-radius:14px;background:#333;color:#bbb}.chips span.on{background:#14532d;color:#bbf7d0}
-.chips span.on:before{content:"✓ "}
+.chips span.on:before{content:"\2713  "}
 .cambar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 18px}.cambar #camflip{justify-self:end}
 .shot{width:78px;height:78px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer}.shot svg{width:100%;height:100%;transform:rotate(-90deg)}
 .shot .bg{fill:#666;stroke:#ddd;stroke-width:5}.shot .pr{fill:none;stroke:#4ade80;stroke-width:6;stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6}
 .camprev{padding:10px 18px}.camprev img{width:100%;max-width:520px;display:block;margin:0 auto 12px}.camprev .btn{border:0;cursor:pointer;font:inherit}
-.ok{color:#1f7a4d;font-weight:600}
-.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.seg button{font:inherit;font-size:.88rem;padding:8px 12px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}.seg button.on{background:var(--navy);color:#fff}.seg.sm button{font-size:.82rem;padding:6px 10px}
-.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bg figure{margin:0;cursor:pointer;border:1px solid var(--line);background:#fff}.bg img{width:100%;display:block}.bg figcaption{font-size:.82rem;padding:4px 8px;font-weight:600}
-.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0}.ctl label{font-size:.88rem;font-weight:600;display:flex;flex-direction:column;gap:4px}.ctl select{font:inherit;padding:8px;border:1px solid var(--line);background:#fff}
-.ctl .ck2{flex-direction:row;align-items:center;font-weight:400}.btn.o2{background:#fff;color:var(--navy);border:1px solid var(--navy);cursor:pointer;font:inherit;padding:9px 14px}.wn{color:#b3261e;font-weight:600}
-.chart{margin:16px 0}.chart img{width:100%;height:auto;border:1px solid var(--line)}.chart figcaption{margin-top:6px}
-.vid{position:relative;aspect-ratio:16/9;background:#000;margin:6px 0 10px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;margin:0}
-iframe{width:100%;height:300px;border:0;background:var(--sand)}
+.ok{color:var(--ok);font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.seg button{font:inherit;font-size:.88rem;padding:8px 12px;border:1px solid var(--navy);border-radius:999px;background:var(--surface);color:var(--navy);cursor:pointer}.seg button.on{background:var(--navy);color:var(--on-dark)}.seg.sm button{font-size:.82rem;padding:6px 10px}
+.bg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.bg figure{margin:0;cursor:pointer;border:1px solid var(--line);background:var(--surface)}.bg img{width:100%;display:block}.bg figcaption{font-size:.82rem;padding:4px 8px;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0}.ctl label{font-size:.88rem;font-weight:600;display:flex;flex-direction:column;gap:4px}.ctl select{font:inherit;padding:8px;border:1px solid var(--line-2);border-radius:var(--r1);background:var(--surface)}
+.ctl .ck2{flex-direction:row;align-items:center;font-weight:400}.btn.o2{background:var(--surface);color:var(--navy);border:1px solid var(--navy);cursor:pointer;font:inherit;padding:9px 14px}.wn{color:var(--err);font-weight:600}
+.chart{margin:16px 0}.chart img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r1)}.chart figcaption{margin-top:6px}
+.vid{position:relative;aspect-ratio:16/9;background:var(--black);margin:6px 0 10px;border-radius:var(--r1);overflow:hidden}.vid iframe{position:absolute;inset:0;width:100%;height:100%;margin:0}
+iframe{width:100%;height:320px;border:0;background:var(--paper-2);display:block}
 ul.b,ol.b{padding-left:20px}ul.b li,ol.b li{margin:7px 0}
 .faq h3{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.faq h3:first-of-type{border:0;margin-top:0;padding-top:0}
-.contact{background:var(--navy);color:#fff}.contact a{color:#fff}.contact h2{color:#fff}.contact .kick{color:var(--taupe)}
-footer{background:#07151f;color:#aebdc9;font-size:.86rem;padding:22px 0}footer a{color:#fff}
-/* bottom bar */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1fr;height:58px}
-.bar a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:.93rem;background:var(--navy);color:#fff;border-left:1px solid rgba(255,255,255,.12)}
-.bar a:first-child{border:0}.bar a.dir{background:var(--taupe);color:#1d1a17}
+/* footer */
+footer{background:var(--navy);color:var(--on-dark-2);font-size:.92rem;padding:44px 0 30px}
+footer a{color:var(--on-dark)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.fg .fw{font-family:var(--f-display);font-size:1.5rem;color:var(--on-dark);line-height:1.15;margin:0 0 8px}
+.fg ul{list-style:none;margin:0;padding:0}.fg li{margin:4px 0}
+.fl{border-top:1px solid var(--dark-line);margin-top:26px;padding-top:16px;font-size:.84rem}
+/* mobile action bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:60px;background:var(--navy);border-top:1px solid var(--dark-line)}
+.bar a{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--on-dark);border-left:1px solid var(--dark-line)}
+.bar a:first-child{border:0}.bar a.dir{background:var(--on-dark);color:var(--navy)}
 @media(min-width:760px){
  body{padding-bottom:0}.bar{display:none}
- .hero h1{font-size:3.2rem}.hero.sm h1{font-size:2.5rem}.hero .wrap{padding-bottom:64px}
- .stats .wrap{grid-template-columns:repeat(4,1fr)}.sec{padding:76px 0}
- .about.has-dr{grid-template-columns:300px 1fr;gap:48px;align-items:start}
- .tl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
- .ap{grid-template-columns:repeat(3,1fr);gap:40px}.gal{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1.2fr;gap:44px}
- h2{font-size:1.9rem}
+ .sec{padding:88px 0}
+ .hh{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:64px}
+ .vs3{grid-template-columns:repeat(3,minmax(0,1fr))}.vs3 div{border-bottom:0;border-left:1px solid var(--line);padding:22px 26px}.vs3 div:first-child{border-left:0;padding-left:0}
+ .tx{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+ .tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+ .sc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+ .rv{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+ .about{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:start}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .iog{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fg{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+ .shead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
 }
+@media(min-width:1000px){.nav{display:flex}.top .btn{display:inline-flex}.burger{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
-<header class="top" id="top"><a class="brand" href="index.html"><span class="mk"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.3 5 .6 2 .7 4.3 1.2 6 .3 1 1 1.8 1.8 1.8 1.3 0 1.4-2.2 2-4 .3-1 .8-1.5 1.7-1.5s1.4.5 1.7 1.5c.6 1.8.7 4 2 4 .8 0 1.5-.8 1.8-1.8.5-1.7.6-4 1.2-6 .5-1.6 1.3-3 1.3-5C21 4.8 19.2 3 17 3c-1.7 0-2.6.8-5 .8S8.7 3 7 3z"/></svg></span><span>Dr Tejas Pradhan&#x27;s Dental Clinic</span></a><input type="checkbox" id="mn" class="mnc" aria-label="Menu"><label for="mn" class="burger" aria-label="Open menu"><i></i><i></i><i></i></label><nav class="menu"><label for="mn" class="cl" aria-label="Close menu">×</label><ul><li><a href="index.html"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></span>Home</a></li><li><a href="index.html#services"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.3 5 .6 2 .7 4.3 1.2 6 .3 1 1 1.8 1.8 1.8 1.3 0 1.4-2.2 2-4 .3-1 .8-1.5 1.7-1.5s1.4.5 1.7 1.5c.6 1.8.7 4 2 4 .8 0 1.5-.8 1.8-1.8.5-1.7.6-4 1.2-6 .5-1.6 1.3-3 1.3-5C21 4.8 19.2 3 17 3c-1.7 0-2.6.8-5 .8S8.7 3 7 3z"/></svg></span>Treatments</a></li><li><a href="index.html#about"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>About</a></li><li><a href="index.html#approach"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>Our approach</a></li><li><a href="index.html#clinic"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1"/></svg></span>Gallery</a></li><li><a href="index.html#guides"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/></svg></span>Patient guides</a></li><li><a href="index.html#timings"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Timings</a></li><li><a href="index.html#location"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Location</a></li><li><a href="index.html#faq"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span>FAQ</a></li></ul><div class="mc">Call or WhatsApp<br><b>+91 83691 87806</b><br>+91 91675 11565</div></nav></header>
+<header class="top" id="top"><a class="brand" href="index.html"><span class="mk"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.3 5 .6 2 .7 4.3 1.2 6 .3 1 1 1.8 1.8 1.8 1.3 0 1.4-2.2 2-4 .3-1 .8-1.5 1.7-1.5s1.4.5 1.7 1.5c.6 1.8.7 4 2 4 .8 0 1.5-.8 1.8-1.8.5-1.7.6-4 1.2-6 .5-1.6 1.3-3 1.3-5C21 4.8 19.2 3 17 3c-1.7 0-2.6.8-5 .8S8.7 3 7 3z"/></svg></span><span>Dr Tejas Pradhan<small>Dental Clinic, Jogeshwari East</small></span></a><nav class="nav" aria-label="Main"><a href="index.html#services">Treatments</a><a href="smile-check.html">Smile check</a><a href="index.html#about">The clinic</a><a href="index.html#visit">Visit</a></nav><a class="btn" href="https://wa.me/918369187806?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment.">Book on WhatsApp</a><input type="checkbox" id="mn" class="mnc" aria-label="Menu"><label for="mn" class="burger" aria-label="Open menu"><i></i><i></i><i></i></label><nav class="menu" aria-label="Menu"><label for="mn" class="cl" aria-label="Close menu">×</label><ul><li><a href="index.html"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></span>Home</a></li><li><a href="index.html#services"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.3 5 .6 2 .7 4.3 1.2 6 .3 1 1 1.8 1.8 1.8 1.3 0 1.4-2.2 2-4 .3-1 .8-1.5 1.7-1.5s1.4.5 1.7 1.5c.6 1.8.7 4 2 4 .8 0 1.5-.8 1.8-1.8.5-1.7.6-4 1.2-6 .5-1.6 1.3-3 1.3-5C21 4.8 19.2 3 17 3c-1.7 0-2.6.8-5 .8S8.7 3 7 3z"/></svg></span>Treatments</a></li><li><a href="smile-check.html"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span>Free AI smile check</a></li><li><a href="index.html#about"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1"/></svg></span>The clinic</a></li><li><a href="index.html#guides"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/></svg></span>Patient guides</a></li><li><a href="index.html#visit"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Timings and location</a></li><li><a href="index.html#faq"><span class="bx"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Questions</a></li></ul><div class="mc">Call or WhatsApp +91 83691 87806 or +91 91675 11565</div></nav></header>
 <section class="hero plain sm">
-  <svg class="wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.3 5 .6 2 .7 4.3 1.2 6 .3 1 1 1.8 1.8 1.8 1.3 0 1.4-2.2 2-4 .3-1 .8-1.5 1.7-1.5s1.4.5 1.7 1.5c.6 1.8.7 4 2 4 .8 0 1.5-.8 1.8-1.8.5-1.7.6-4 1.2-6 .5-1.6 1.3-3 1.3-5C21 4.8 19.2 3 17 3c-1.7 0-2.6.8-5 .8S8.7 3 7 3z"/></svg>
   <div class="wrap">
     <div class="crumb"><a href="index.html">Home</a> › Reel studio</div>
-    <p class="kick" style="color:#d9c8b8">Staff tool</p>
     <h1>Reel studio</h1>
     <p>Dr Tejas Pradhan&#x27;s Dental Clinic, Kokan Nagar Road, Jogeshwari East</p>
-    <div class="cta"><a class="btn" href="https://wa.me/918369187806?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment.">Book an appointment</a><a class="btn o" href="tel:+918369187806">Call +91 83691 87806</a></div>
+    <div class="cta"><a class="btn" href="https://wa.me/918369187806?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment.">Book on WhatsApp</a><a class="btn o" href="tel:+918369187806">Call +91 83691 87806</a></div>
   </div>
 </section>
 <section class="sec"><div class="wrap narrow">
@@ -443,8 +527,8 @@ prev('fb','pb');prev('fa','pa');
 <p>Monday to Saturday, 12 noon – 2 pm and 6 pm – 9:30 pm. Sundays by appointment. Call or WhatsApp +91 83691 87806 or +91 91675 11565.</p>
 <p class="muted">General information only. Follow the instructions your own dentist gives you, and treatment is decided after an examination.</p>
 </div></section>
-<section class="sec alt"><div class="wrap"><p class="kick">More</p><h2>Treatments</h2><div class="tl"><a href="root-canal.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.3 5 .6 2 .7 4.3 1.2 6 .3 1 1 1.8 1.8 1.8 1.3 0 1.4-2.2 2-4 .3-1 .8-1.5 1.7-1.5s1.4.5 1.7 1.5c.6 1.8.7 4 2 4 .8 0 1.5-.8 1.8-1.8.5-1.7.6-4 1.2-6 .5-1.6 1.3-3 1.3-5C21 4.8 19.2 3 17 3c-1.7 0-2.6.8-5 .8S8.7 3 7 3z"/><path d="M10 12v5M14 12v5"/></svg><div><span class="nm">Root canal treatment</span><small>Save a painful or infected tooth instead of extracting it.</small></div><span class="ar">→</span></a><a href="clear-aligners.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c0-5 4-9 9-9s9 4 9 9v2H3z"/><path d="M6.5 15c0-3 2.4-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/></svg><div><span class="nm">Clear aligners</span><small>Nearly invisible, removable trays to straighten teeth.</small></div><span class="ar">→</span></a><a href="braces.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="5" height="10" rx="1.5"/><rect x="9.5" y="7" width="5" height="10" rx="1.5"/><rect x="16" y="7" width="5" height="10" rx="1.5"/><path d="M2 12h20"/></svg><div><span class="nm">Braces</span><small>Brackets and wires to straighten teeth and correct the bite.</small></div><span class="ar">→</span></a><a href="dental-implants.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5H6z"/><path d="M9 8v11l3 2.5 3-2.5V8"/><path d="M9 11.5h6M9 14.5h6M9 17.5h6"/></svg><div><span class="nm">Dental implants</span><small>A titanium post that replaces a missing tooth root.</small></div><span class="ar">→</span></a><a href="implant-overdenture.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6c0-2 4-3 9-3s9 1 9 3v3c0 1.5-1 2.5-2 2.5H5c-1 0-2-1-2-2.5z"/><path d="M7 11.5V21M12 11.5V21M17 11.5V21"/></svg><div><span class="nm">Implant-supported overdenture</span><small>A removable denture that snaps onto implants and stays firm.</small></div><span class="ar">→</span></a><a href="all-on-4-implants.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c0-1.5 4-2.500 9-2.500s9 1 9 2.500v3H3z"/><path d="M6 8v12M10 8v12M14 8v12M18 8v12"/></svg><div><span class="nm">All-on-4 full-arch implants</span><small>A fixed full arch of teeth on four implants.</small></div><span class="ar">→</span></a><a href="tooth-extraction.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.3 5 .6 2 .7 4.3 1.2 6 .3 1 1 1.8 1.8 1.8 1.3 0 1.4-2.2 2-4 .3-1 .8-1.5 1.7-1.5s1.4.5 1.7 1.5c.6 1.8.7 4 2 4 .8 0 1.5-.8 1.8-1.8.5-1.7.6-4 1.2-6 .5-1.6 1.3-3 1.3-5C21 4.8 19.2 3 17 3c-1.7 0-2.6.8-5 .8S8.7 3 7 3z"/><path d="M12 12V6M9.5 8.5 12 6l2.5 2.5"/></svg><div><span class="nm">Tooth extraction and wisdom teeth</span><small>Routine and wisdom tooth removal under local anaesthesia.</small></div><span class="ar">→</span></a><a href="scaling-cleaning.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15v5M16.5 17.5h5"/></svg><div><span class="nm">Scaling and teeth cleaning</span><small>Remove tartar, plaque and stains that brushing cannot.</small></div><span class="ar">→</span></a><a href="crowns-bridges.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 3 8l5 4 4-7 4 7 5-4-1 10z"/><path d="M4 21h16"/></svg><div><span class="nm">Crowns and bridges</span><small>Caps and bridges that protect or replace teeth.</small></div><span class="ar">→</span></a><a href="dentures.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c0-3 4-5 9-5s9 2 9 5v2c0 2-1 3-2 3H5c-1 0-2-1-2-3z"/><path d="M8 13v4M12 13v5M16 13v4"/></svg><div><span class="nm">Dentures</span><small>Removable replacements for missing teeth.</small></div><span class="ar">→</span></a><a href="teeth-whitening.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.3 5 .6 2 .7 4.3 1.2 6 .3 1 1 1.8 1.8 1.8 1.3 0 1.4-2.2 2-4 .3-1 .8-1.5 1.7-1.5s1.4.5 1.7 1.5c.6 1.8.7 4 2 4 .8 0 1.5-.8 1.8-1.8.5-1.7.6-4 1.2-6 .5-1.6 1.3-3 1.3-5C21 4.8 19.2 3 17 3c-1.7 0-2.6.8-5 .8S8.7 3 7 3z"/><path d="M19 1v4M17 3h4"/></svg><div><span class="nm">Teeth whitening</span><small>Lighten the natural colour of your teeth, supervised by a dentist.</small></div><span class="ar">→</span></a><a href="fillings.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7.2c0 2 .8 3.4 1.3 5 .6 2 .7 4.3 1.2 6 .3 1 1 1.8 1.8 1.8 1.3 0 1.4-2.2 2-4 .3-1 .8-1.5 1.7-1.5s1.4.5 1.7 1.5c.6 1.8.7 4 2 4 .8 0 1.5-.8 1.8-1.8.5-1.7.6-4 1.2-6 .5-1.6 1.3-3 1.3-5C21 4.8 19.2 3 17 3c-1.7 0-2.6.8-5 .8S8.7 3 7 3z"/><circle cx="12" cy="8.5" r="1.8" fill="currentColor"/></svg><div><span class="nm">Tooth-coloured fillings</span><small>Tooth-coloured fillings for cavities and small chips.</small></div><span class="ar">→</span></a><a href="childrens-dentistry.html"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.5 2.2 2.2 3.5 2.2s2.5-.7 3.5-2.2"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/></svg><div><span class="nm">Children&#x27;s dentistry</span><small>Check-ups, fillings and preventive care for children.</small></div><span class="ar">→</span></a></div></div></section>
-<footer><div class="wrap">© Dr Tejas Pradhan&#x27;s Dental Clinic, Jogeshwari East, Mumbai · Dr. Tejas Pradhan, Maharashtra State Dental Council Reg. No. A-20222.<br>General information only; treatment is decided after an examination.</div></footer>
+<section class="sec alt"><div class="wrap"><h2>Treatments</h2><div class="tx"><a href="root-canal.html"><img src="images/card-root-canal.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Root canal treatment</span><small>Save a painful or infected tooth instead of extracting it.</small></div></a><a href="clear-aligners.html"><img src="images/card-clear-aligners.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Clear aligners</span><small>Clear, removable trays to straighten teeth.</small></div></a><a href="braces.html"><img src="images/card-braces.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Braces</span><small>Brackets and wires to straighten teeth and correct the bite.</small></div></a><a href="dental-implants.html"><img src="images/card-dental-implants.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Dental implants</span><small>A titanium post that replaces a missing tooth root.</small></div></a><a href="implant-overdenture.html"><img src="images/card-implant-overdenture.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Implant-supported overdenture</span><small>A removable denture that snaps onto implants and stays firm.</small></div></a><a href="all-on-4-implants.html"><img src="images/card-all-on-4-implants.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">All-on-4 full-arch implants</span><small>A fixed full arch of teeth on four implants.</small></div></a><a href="tooth-extraction.html"><img src="images/card-tooth-extraction.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Tooth extraction and wisdom teeth</span><small>Routine and wisdom tooth removal under local anaesthesia.</small></div></a><a href="scaling-cleaning.html"><img src="images/card-scaling-cleaning.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Scaling and teeth cleaning</span><small>Remove tartar, plaque and stains that brushing cannot.</small></div></a><a href="crowns-bridges.html"><img src="images/card-crowns-bridges.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Crowns and bridges</span><small>Caps and bridges that protect or replace teeth.</small></div></a><a href="dentures.html"><img src="images/card-dentures.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Dentures</span><small>Removable replacements for missing teeth.</small></div></a><a href="teeth-whitening.html"><img src="images/card-teeth-whitening.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Teeth whitening</span><small>Lighten the natural colour of your teeth, supervised by a dentist.</small></div></a><a href="fillings.html"><img src="images/card-fillings.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Tooth-coloured fillings</span><small>Tooth-coloured fillings for cavities and small chips.</small></div></a><a href="childrens-dentistry.html"><img src="images/card-childrens-dentistry.jpg" alt="" loading="lazy" decoding="async"><div><span class="nm">Children&#x27;s dentistry</span><small>Check-ups, fillings and preventive care for children.</small></div></a></div></div></section>
+<footer><div class="wrap"><div class="fg"><div><p class="fw">Dr Tejas Pradhan&#x27;s Dental Clinic</p><p>Shop No. A-19, Aareshwar Society, Opp. Dheeraj Darshan, Kokan Nagar Road, Near Kokan Hospital, Jogeshwari East, Mumbai, Maharashtra 400060</p></div><div><ul><li><a href="tel:+918369187806">+91 83691 87806</a></li><li><a href="tel:+919167511565">+91 91675 11565</a></li><li><a href="https://wa.me/918369187806?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment.">WhatsApp</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Dr+Tejas+Pradhan's+Dental+Clinic+Kokan+Nagar+Jogeshwari+East+Mumbai">Directions</a></li></ul></div><div><ul><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund-policy.html">Refunds and cancellations</a></li></ul></div></div><p class="fl">Dr. Tejas Pradhan, Maharashtra State Dental Council Reg. No. A-20222. This website gives general information only. Your treatment is decided after an examination.</p></div></footer>
 <div class="bar"><a href="https://wa.me/918369187806">WhatsApp</a><a href="tel:+918369187806">Call</a><a class="dir" href="https://www.google.com/maps/search/?api=1&query=Dr+Tejas+Pradhan's+Dental+Clinic+Kokan+Nagar+Jogeshwari+East+Mumbai">Directions</a></div>
 <script>document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('mn').checked=false})})</script>
 </body>
